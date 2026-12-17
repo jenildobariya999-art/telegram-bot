@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Earn</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#f1f5fb;--card:#fff;--ink:#0f1b3d;--mut:#6b7691;--blue:#1a4fd1;--blue2:#0e3190;--gold:#b8892b;--gold-bg:#fbf6e9;--line:#eadfbf;--ok:#12a150;--bad:#d62b2b;--sh:0 8px 24px rgba(20,50,130,.10)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1226;--card:#141d38;--ink:#eef2ff;--mut:#93a0c4;--gold-bg:#1d2338;--line:#3a3520;--sh:0 8px 24px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--bg:#0b1226;--card:#141d38;--ink:#eef2ff;--mut:#93a0c4;--gold-bg:#1d2338;--line:#3a3520;--sh:0 8px 24px rgba(0,0,0,.35)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{padding:0 0 calc(84px + env(safe-area-inset-bottom,0px));min-height:100vh}
+.hero{background:linear-gradient(160deg,#1a55dc,#0e2f8c);color:#fff;padding:calc(18px + env(safe-area-inset-top,0px)) 16px 70px;border-radius:0 0 34px 34px}
+.hero h1{margin:0;font-size:22px;font-weight:800;letter-spacing:.2px}
+.hero .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pill{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);color:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:13px}
+.wrap{padding:0 14px;margin-top:-52px}
+.card{background:var(--card);border-radius:26px;padding:18px;box-shadow:var(--sh);margin-bottom:14px;animation:pop .45s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+.lbl{font-size:11px;letter-spacing:1.2px;color:var(--mut);font-weight:800;text-transform:uppercase}
+.bal{font-size:44px;font-weight:900;margin:4px 0 14px}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{border:0;border-radius:16px;padding:15px;font:800 15px inherit;font-family:inherit;cursor:pointer;transition:transform .12s}
+.btn:active{transform:scale(.96)}
+.p{background:linear-gradient(180deg,#1f5cea,#0e3190);color:#fff;box-shadow:0 8px 18px rgba(20,60,170,.35)}
+.g{background:var(--gold-bg);color:var(--ink);border:1.5px solid var(--line)}
+.btn[disabled]{opacity:.55}
+.tag{display:inline-block;background:var(--gold-bg);color:var(--gold);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:11px;font-weight:800;letter-spacing:1px}
+.chip{background:#e9f0ff;color:var(--blue);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:800}
+@media(prefers-color-scheme:dark){.chip{background:#1b2a55;color:#9db8ff}}
+h2{margin:0 0 6px;font-size:19px}
+.mut{color:var(--mut)}
+.prog{display:flex;justify-content:space-between;align-items:center;margin:4px 4px 10px;font-weight:800}
+.prog b{color:var(--blue)}
+.bar{height:8px;border-radius:99px;background:rgba(120,140,190,.22);overflow:hidden;margin:0 4px 14px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#d9a73d,#1f5cea);border-radius:99px;transition:width .6s ease}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ch{background:var(--card);border-radius:24px;padding:16px 10px 12px;text-align:center;box-shadow:var(--sh);animation:pop .5s both;transition:transform .2s}
+.ch:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 6px)}
+.av{width:68px;height:68px;border-radius:20px;margin:0 auto 8px;background:linear-gradient(135deg,#b39058,#1c4fd0);display:grid;place-items:center;overflow:hidden;position:relative}
+.av img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.av svg{width:30px;height:30px}
+.ch b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.req{font-size:11px;font-weight:900;letter-spacing:.8px;color:var(--bad);margin:2px 0 10px}
+.req.opt{color:var(--mut)}.req.ok{color:var(--ok)}
+.ch .btn{width:100%;padding:11px;font-size:14px}
+.ch.done{outline:2px solid var(--ok)}
+.ch.done .av::after{content:"✓";position:absolute;inset:0;background:rgba(18,161,80,.85);color:#fff;font-size:34px;display:grid;place-items:center;animation:pop .3s both}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.steps{padding-left:0;list-style:none;margin:10px 0 0}
+.steps li{display:flex;gap:12px;margin:12px 0;align-items:flex-start}
+.steps span{flex:none;width:28px;height:28px;border-radius:50%;background:var(--gold-bg);border:1.5px solid var(--line);color:var(--gold);display:grid;place-items:center;font-weight:900;font-size:13px}
+.item{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid rgba(120,140,190,.18)}
+.item:last-child{border:0}
+.amt{font-weight:800;border-radius:12px;padding:6px 12px;background:#e6f8ee;color:var(--ok)}
+.amt.neg{background:#fdeaea;color:var(--bad)}
+.empty{text-align:center;padding:14px 6px}
+.empty .big{font-size:34px}
+.link{border:1.5px dashed rgba(120,140,190,.5);border-radius:16px;padding:14px;word-break:break-all;font-weight:700;margin:10px 0 12px;background:rgba(120,140,190,.07)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stats .card{margin:0;text-align:center}
+.stats b{font-size:30px;display:block}
+input{width:100%;border:1.5px solid rgba(120,140,190,.4);background:transparent;color:var(--ink);border-radius:16px;padding:14px;font:700 17px inherit;font-family:inherit;margin:8px 0 12px;outline:none}
+input:focus{border-color:var(--blue)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 20px rgba(0,0,0,.08);z-index:5}
+nav button{flex:1;border:0;background:none;color:var(--mut);font:700 12px inherit;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px;cursor:pointer;position:relative}
+nav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{color:var(--blue)}
+nav .dot{position:absolute;top:0;right:28%;width:10px;height:10px;border-radius:50%;background:var(--bad)}
+.sheet{position:fixed;inset:0;background:rgba(5,10,30,.55);display:flex;align-items:flex-end;z-index:20;animation:fade .2s}
+.sheet>div{background:var(--card);width:100%;border-radius:28px 28px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));max-height:85vh;overflow:auto;animation:up .3s}
+@keyframes fade{from{opacity:0}}@keyframes up{from{transform:translateY(60px)}}
+.toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);background:#101a3a;color:#fff;padding:11px 18px;border-radius:14px;font-weight:700;z-index:30;box-shadow:var(--sh);animation:pop .25s both;max-width:88%;text-align:center}
+.spin{width:34px;height:34px;border:4px solid rgba(120,140,190,.3);border-top-color:var(--blue);border-radius:50%;margin:60px auto;animation:r .8s linear infinite}
+@keyframes r{to{transform:rotate(360deg)}}
+.v{font:700 13px ui-monospace,monospace;word-break:break-all;background:rgba(120,140,190,.12);padding:10px;border-radius:12px;margin:8px 0}
+</style>
+</head>
+<body>
+<div id="app"><div class="spin"></div></div>
+<nav id="nav"></nav>
+
+<script>
+const tg=window.Telegram&&Telegram.WebApp;if(tg){tg.ready();tg.expand();try{document.documentElement.dataset.theme=tg.colorScheme;tg.setHeaderColor('#0e2f8c')}catch(e){}}
+const Q=new URLSearchParams(location.search);
+const API=Q.get('api')||'',UID=Q.get('u')||(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user?String(tg.initDataUnsafe.user.id):'');
+const P={bn:Q.get('bn')||'Earn',bu:Q.get('bu')||'',p:Q.get('p')||'0',ch:Q.get('ch')||''};
+let S={me:null,gate:null,tab:'home',wd:null},poll=null;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const inr=n=>'₹'+Number(n||0).toFixed(2);
+const PLANE='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#fff"/><path d="M5.5 11.7l11.6-4.5c.5-.2 1 .1.8.9l-2 9.3c-.1.6-.5.8-1 .5l-3-2.2-1.4 1.4c-.2.2-.3.3-.6.3l.2-3 5.5-5c.2-.2 0-.3-.4-.1l-6.8 4.3-2.9-.9c-.6-.2-.6-.6.1-.9z" fill="#1a4fd1"/></svg>';
+const ICON={home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',task:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/>',refer:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-6 6.5-6s6.5 2.5 6.5 6"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2 .7 3.5 2.6 3.5 5.5"/>',acc:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>'};
+
+async function api(a,x){
+  if(!API)return{ok:false,error:'Open this page from the bot'};
+  try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({a:a,uid:UID},x||{}))});return await r.json()}
+  catch(e){return{ok:false,error:'Network error, try again'}}
+}
+function toast(t){document.querySelectorAll('.toast').forEach(e=>e.remove());const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2600)}
+function hap(t){try{tg.HapticFeedback.notificationOccurred(t)}catch(e){}}
+function openLink(u){if(!u)return;if(tg&&/^https:\/\/t\.me\//.test(u))tg.openTelegramLink(u);else if(tg)tg.openLink(u);else window.open(u,'_blank')}
+
+async function load(){
+  const r=await api('me');
+  if(!r.ok){$('#app').innerHTML='<div class="wrap" style="margin-top:80px"><div class="card empty"><div class="big">⚠️</div><h2>'+esc(r.error||'Error')+'</h2></div></div>';return}
+  S.me=r;S.gate=r.gate||null;
+  if(r.banned){$('#app').innerHTML='<div class="wrap" style="margin-top:80px"><div class="card empty"><div class="big">🚫</div><h2>Account banned</h2></div></div>';return}
+  if(S.gate)S.tab='task';
+  render();
+  if(r.welcome)toast('🎁 Sign-up bonus '+inr(r.welcome)+' added!');
+}
+function render(){
+  const m=S.me;if(!m)return;
+  const t=S.tab;
+  $('#nav').innerHTML=[['home','Home'],['task','Task'],['refer','Refer'],['acc','Account']].map(([k,l])=>
+    '<button class="'+(t===k?'on':'')+'" onclick="go(\''+k+'\')">'+(k==='task'&&S.gate?'<i class="dot"></i>':'')+'<svg viewBox="0 0 24 24">'+ICON[k]+'</svg>'+l+'</button>').join('');
+  let h='';
+  if(t==='home')h=home();else if(t==='task')h=task();else if(t==='refer')h=refer();else h=acc();
+  $('#app').innerHTML=h;
+  clearInterval(poll);
+  if(t==='task'&&S.gate)poll=setInterval(()=>{if(!document.hidden)check(true)},5000);
+  window.scrollTo(0,0);
+}
+function go(k){S.tab=k;render()}
+function hero(title,sub,right){return '<div class="hero"><div class="row"><h1>'+esc(title)+'</h1>'+(right||'')+'</div>'+(sub?'<div style="opacity:.85;margin-top:4px">'+sub+'</div>':'')+'</div>'}
+
+function home(){
+  const m=S.me;
+  const g=S.gate;
+  const recent=Array.isArray(m.recent)?m.recent:[];
+  return hero(m.brand||P.bn,'','<button class="pill" onclick="load()">⟳ Refresh</button>')+'<div class="wrap">'+
+  '<div class="card"><div class="row" style="display:flex;justify-content:space-between;align-items:center"><span class="lbl">Available balance</span><span class="chip">'+(m.invites||0)+' invites</span></div>'+
+  '<div class="bal">'+inr(m.balance)+'</div><div class="btns"><button class="btn p" onclick="wdOpen()">⬇ Withdraw</button><button class="btn g" onclick="hist()">🕒 History</button></div></div>'+
+  (g?'<div class="card" style="background:var(--gold-bg);border:1.5px solid var(--line);cursor:pointer" onclick="go(\'task\')"><span class="tag">★ ACTION REQUIRED</span><h2 style="margin-top:10px">Join channels to unlock</h2><div class="mut">'+g.done+' of '+g.total+' joined on this step. Tap to continue.</div></div>'
+    :'<div class="card" style="background:var(--gold-bg);border:1.5px solid var(--line)"><span class="tag">✓ VERIFIED</span><h2 style="margin-top:10px">All channels joined</h2><div class="mut">Your account is unlocked for withdrawals.</div></div>')+
+  '<div class="stats"><div class="card"><span class="lbl">Total earned</span><b>'+inr(m.earned)+'</b></div><div class="card"><span class="lbl">Withdrawn</span><b>'+inr(m.withdrawn)+'</b></div></div>'+
+  '<h2 style="margin:18px 4px 10px;display:flex;justify-content:space-between">Recent Withdrawals<span class="mut" style="font-size:13px;font-weight:700">'+(recent.length?'● Live':'')+'</span></h2>'+
+  (recent.length?recent.slice(0,5).map(x=>'<div class="card" style="padding:14px 16px;margin-bottom:10px"><div class="item" style="padding:0;border:0"><div><b>'+esc(x.n)+'</b><div class="mut" style="font-size:13px">'+esc(x.t||'')+'</div></div><span class="amt">'+inr(x.a)+'</span></div></div>').join('')
+    :'<div class="card empty"><div class="big">🏁</div><b>No payouts yet</b><div class="mut">Be the first to withdraw. Real payouts will appear here.</div></div>')+
+  '</div>';
+}
+
+function task(){
+  const g=S.gate;
+  if(!g)return hero('Channels','Compulsory join')+'<div class="wrap"><div class="card empty"><div class="big">✅</div><h2>All channels joined</h2><div class="mut">You are fully verified. If you leave a channel, this page will ask you to join again.</div></div></div>';
+  const pc=g.total?Math.round(g.done/g.total*100):0;
+  const last=g.step>=g.steps;
+  return hero('Join Channels','Step '+g.step+' of '+g.steps)+'<div class="wrap">'+
+  '<div class="card" style="text-align:center"><span class="tag">STEP '+g.step+' OF '+g.steps+'</span><h2 style="margin-top:10px">Join Required Channels</h2><div class="mut">Tap each channel and join on Telegram. We verify live.</div></div>'+
+  '<div class="prog"><b>Progress: '+g.done+'/'+g.total+'</b><span class="mut" style="font-size:13px">Live Telegram Verification</span></div><div class="bar"><i style="width:'+pc+'%"></i></div>'+
+  '<div class="grid" id="grid">'+g.channels.map((c,i)=>
+    '<div class="ch'+(c.joined?' done':'')+'" style="animation-delay:'+(i*60)+'ms"><div class="av">'+PLANE+(c.av?'<img src="https://t.me/i/userpic/160/'+esc(c.av)+'.jpg" alt="" onerror="this.remove()">':'')+'</div><b>'+esc(c.title||c.name)+'</b>'+
+    '<div class="req '+(c.joined?'ok':c.opt?'opt':'')+'">'+(c.joined?'JOINED':c.opt?'OPTIONAL':'REQUIRED')+'</div>'+
+    (c.joined?'<button class="btn g" disabled>Joined ✓</button>':'<button class="btn g" onclick="openLink(\''+esc(c.link)+'\')">Join Now</button>')+'</div>').join('')+'</div>'+
+  '<button class="btn p" id="vbtn" style="width:100%;margin-top:16px;padding:17px;font-size:16px" onclick="check(false)">'+(last?'Verify & Continue':'Verify & Continue to Step '+(g.step+1))+' ›</button></div>';
+}
+async function check(silent){
+  const b=$('#vbtn');if(b&&!silent){b.disabled=true;b.textContent='Checking…'}
+  const r=await api('gate',{key:'start',fresh:1});
+  if(!r.ok){if(!silent)toast(r.error||'Error');if(b){b.disabled=false}return}
+  const old=S.gate?S.gate.done+'/'+S.gate.step:'';
+  S.gate=r.gate||null;
+  if(!S.gate){hap('success');toast('✅ Verified! Unlocked.');await load();S.tab='home';render();return}
+  const cur=S.gate.done+'/'+S.gate.step;
+  if(!silent){hap('error');toast('Join all required channels first');}
+  if(!silent||cur!==old){render();if(!silent){const gr=$('#grid');gr&&gr.classList.add('shake')}}
+}
+
+function refer(){
+  const m=S.me;const link=m.link||('https://t.me/'+P.bu+'?start='+UID);
+  return hero('Refer & Earn','')+'<div class="wrap"><div class="stats" style="margin-bottom:14px"><div class="card"><span class="lbl">Total invited</span><b style="color:var(--blue)">'+(m.invites||0)+'</b></div><div class="card"><span class="lbl">Total earned</span><b>'+inr(m.earned)+'</b></div></div>'+
+  '<div class="card"><h2>How to qualify</h2><ol class="steps"><li><span>1</span><div>Share your unique bot link with friends.</div></li><li><span>2</span><div>Friend joins the required channels and starts the bot.</div></li><li><span>3</span><div>You get '+(String(m.perRef).indexOf('-')>-1?'₹'+esc(m.perRef):'₹'+esc(m.perRef))+' per verified friend.</div></li></ol></div>'+
+  '<div class="card"><span class="lbl">Your referral link</span><div class="link">'+esc(link)+'</div><div class="btns"><button class="btn p" onclick="share()">Share Now</button><button class="btn g" onclick="copy(\''+esc(link)+'\')">Copy</button></div></div></div>';
+}
+function copy(t){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Copied!')).catch(()=>{const i=document.createElement('input');i.value=t;document.body.appendChild(i);i.select();document.execCommand('copy');i.remove();toast('Copied!')})}
+function share(){const l=S.me.link||('https://t.me/'+P.bu+'?start='+UID);openLink('https://t.me/share/url?url='+encodeURIComponent(l)+'&text='+encodeURIComponent('Join and earn rewards 🎁'))}
+
+function acc(){
+  const m=S.me;const soc=(m.social||[]).map(s=>'<div class="item"><span>'+esc(s.n)+'</span><button class="pill" style="background:var(--blue)" onclick="openLink(\''+esc(s.u)+'\')">Open</button></div>').join('');
+  return hero('Account','')+'<div class="wrap"><div class="card"><div class="item"><span class="mut">User ID</span><b>'+esc(UID)+'</b></div><div class="item"><span class="mut">Member since</span><b>'+esc(m.since||'-')+'</b></div><div class="item"><span class="mut">Balance</span><b>'+inr(m.balance)+'</b></div><div class="item"><span class="mut">Withdrawn</span><b>'+inr(m.withdrawn)+'</b></div></div>'+
+  (soc||m.channel?'<div class="card"><h2>Support</h2>'+(m.channel?'<div class="item"><span>Support channel</span><button class="pill" style="background:var(--blue)" onclick="openLink(\''+esc(m.channel)+'\')">Open</button></div>':'')+soc+'</div>':'')+'</div>';
+}
+
+function sheet(html){closeSheet();const d=document.createElement('div');d.className='sheet';d.id='sh';d.onclick=e=>{if(e.target===d)closeSheet()};d.innerHTML='<div>'+html+'</div>';document.body.appendChild(d)}
+function closeSheet(){const s=$('#sh');s&&s.remove()}
+function hist(){
+  const a=S.me.activity||[];
+  sheet('<h2>History</h2>'+(a.length?a.map(x=>'<div class="item"><div><b>'+esc(x.t)+'</b><div class="mut" style="font-size:12px">'+esc(x.d||'')+' '+esc(x.tm||'')+'</div></div><span class="amt'+(x.a<0?' neg':'')+'">'+(x.a>0?'+':'')+inr(x.a)+'</span></div>').join(''):'<div class="empty mut">No activity yet.</div>'));
+}
+async function wdOpen(){
+  if(S.gate){toast('Join the required channels first');go('task');return}
+  sheet('<div class="spin" style="margin:30px auto"></div>');
+  const r=await api('wd_info');
+  if(!r.ok){closeSheet();toast(r.error||'Error');return}
+  S.wd=r;
+  const lock=!r.on?'Withdrawals are switched off right now.':(r.refNeed>r.refs?'You need '+(r.refNeed-r.refs)+' more verified refer(s) to unlock withdraw.':'');
+  sheet('<h2>Withdraw</h2><div class="mut">Available: <b>'+inr(r.balance)+'</b> · Min '+inr(r.min)+' · Max '+inr(r.max)+'</div>'+(lock?'<div class="card" style="background:var(--gold-bg);margin:12px 0 0;box-shadow:none">🔒 '+lock+'</div>':'')+
+   '<input id="wa" type="number" inputmode="decimal" placeholder="Amount (₹)" value="'+Math.min(r.max,r.balance>=r.min?r.balance:r.min)+'"><button class="btn p" id="wb" style="width:100%" '+(lock?'disabled':'')+' onclick="wdDo()">Withdraw Now</button>');
+}
+async function wdDo(){
+  const b=$('#wb'),v=parseFloat($('#wa').value);b.disabled=true;b.textContent='Processing…';
+  const r=await api('wd_do',{amount:v});
+  if(r.gate){S.gate=r.gate;closeSheet();toast('Join the channels first');go('task');return}
+  if(!r.ok){b.disabled=false;b.textContent='Withdraw Now';hap('error');toast(r.error||'Failed');return}
+  hap('success');S.me.balance=r.balance;S.me.withdrawn=r.withdrawn;
+  sheet('<div class="empty"><div class="big">🎉</div><h2>'+inr(r.amount)+' withdrawn</h2><div class="mut">Your voucher</div><div class="v">'+esc(r.voucher.id)+'</div><button class="btn p" style="width:100%" onclick="copy(\''+esc(r.voucher.id)+'\')">Copy voucher</button></div>');
+  load();
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S.tab==='task'&&S.gate)check(true)});
+load();
+</script>
+</body>
+</html>
