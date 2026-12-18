@@ -189,7 +189,7 @@ async function share(){if(!await guard('btn_share'))return;const l=S.me.link||('
 function acc(){
   const m=S.me,so=(m.social||[]).map(s=>'<div class="item"><span>'+esc(s.n)+'</span><button class="pill s" onclick="openLink(\''+esc(s.u)+'\')">Open</button></div>').join('');
   return hero('Account','')+'<div class="wrap"><div class="card">'+[['User ID',UID],['Member since',m.since||'-'],['Balance',inr(m.balance)],['Withdrawn',inr(m.withdrawn)]].map(x=>'<div class="item"><span class="mut">'+x[0]+'</span><b>'+esc(x[1])+'</b></div>').join('')+'</div>'+
-  (so||m.channel?'<div class="card"><h2>Support</h2>'+(m.channel?'<div class="item"><span>Support channel</span><button class="pill s" onclick="openLink(\''+esc(m.channel)+'\')">Open</button></div>':'')+so+'</div>':'')+'</div>';
+  '<div class="mut" style="text-align:center;font-size:12px;margin:0 0 14px">Page v3 · ID '+esc(UID)+' · Admin: '+(m.admin?'yes':'no')+'</div>'+(so||m.channel?'<div class="card"><h2>Support</h2>'+(m.channel?'<div class="item"><span>Support channel</span><button class="pill s" onclick="openLink(\''+esc(m.channel)+'\')">Open</button></div>':'')+so+'</div>':'')+'</div>';
 }
 function hist(){const a=S.me.activity||[];sheet('<h2>History</h2>'+(a.length?a.map(x=>'<div class="item"><div><b>'+esc(x.t)+'</b><div class="mut" style="font-size:12px">'+esc(x.d||'')+' '+esc(x.tm||'')+'</div></div><span class="amt'+(x.a<0?' n':'')+'">'+(x.a>0?'+':'')+inr(x.a)+'</span></div>').join(''):'<div class="empty mut">No activity yet.</div>'))}
 async function wdOpen(){
