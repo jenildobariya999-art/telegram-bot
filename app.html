@@ -190,7 +190,7 @@ async function share(){if(!await guard('btn_share'))return;const l=S.me.link||('
 function acc(){
   const m=S.me,so=(m.social||[]).map(s=>'<div class="item"><span>'+esc(s.n)+'</span><button class="pill s" onclick="openLink(\''+esc(s.u)+'\')">Open</button></div>').join('');
   return hero('Account','')+'<div class="wrap"><div class="card">'+[['User ID',UID],['Member since',m.since||'-'],['Balance',inr(m.balance)],['Withdrawn',inr(m.withdrawn)]].map(x=>'<div class="item"><span class="mut">'+x[0]+'</span><b>'+esc(x[1])+'</b></div>').join('')+'</div>'+
-  '<div class="mut" style="text-align:center;font-size:12px;margin:0 0 14px">Page v4 · ID '+esc(UID)+' · Admin: '+(isAdm()?'yes':'no')+' (server '+m.admin+', link '+(Q.get('ad')||'-')+')</div>'+(so||m.channel?'<div class="card"><h2>Support</h2>'+(m.channel?'<div class="item"><span>Support channel</span><button class="pill s" onclick="openLink(\''+esc(m.channel)+'\')">Open</button></div>':'')+so+'</div>':'')+'</div>';
+  '<div class="mut" style="text-align:center;font-size:12px;margin:0 0 14px">Page v5 · ID '+esc(UID)+' · Admin: '+(isAdm()?'yes':'no')+' (server '+m.admin+', link '+(Q.get('ad')||'-')+', design '+m.design+', keys '+Object.keys(m).length+')</div>'+(so||m.channel?'<div class="card"><h2>Support</h2>'+(m.channel?'<div class="item"><span>Support channel</span><button class="pill s" onclick="openLink(\''+esc(m.channel)+'\')">Open</button></div>':'')+so+'</div>':'')+'</div>';
 }
 function hist(){const a=S.me.activity||[];sheet('<h2>History</h2>'+(a.length?a.map(x=>'<div class="item"><div><b>'+esc(x.t)+'</b><div class="mut" style="font-size:12px">'+esc(x.d||'')+' '+esc(x.tm||'')+'</div></div><span class="amt'+(x.a<0?' n':'')+'">'+(x.a>0?'+':'')+inr(x.a)+'</span></div>').join(''):'<div class="empty mut">No activity yet.</div>'))}
 async function wdOpen(){
@@ -214,8 +214,9 @@ const SUB=[['stats','Stats','chart'],['ch','Channels','ch'],['style','Style','pa
 function admin(){return hero('Admin Panel','Manage channels, style and stats')+'<div class="wrap"><div class="tabs">'+SUB.map(s=>'<button class="'+(S.at===s[0]?'on':'')+'" onclick="S.at=\''+s[0]+'\';render()">'+ic(s[2])+s[1]+'</button>').join('')+'</div><div id="ab"><div class="spin"></div></div></div>'}
 async function adminLoad(){
   const a=S.at,b=$('#ab');if(!b)return;
-  if(a==='stats'||a==='style'||a==='set'){const r=await call('adm_stats');if(!r)return;S.ad.st=r;if(a==='set'){const l=await call('adm_ban_list');S.ad.bans=l?l.banned:[]}}
-  if(a==='ch'){const r=await call('adm_ch_list');if(!r)return;S.ad.ch=r}
+  const fail=(r,act)=>{const e=$('#ab');if(e)e.innerHTML='<div class="card empty">'+ic('warn')+'<h2>Admin data could not load</h2><div class="mut">Action: '+esc(act)+'<br>Server said: <b>'+esc(r&&r.error||'no answer')+'</b></div><div class="v">me keys: '+esc(Object.keys(S.me||{}).join(', '))+'</div><button class="btn p" style="width:100%" onclick="adminLoad()">Retry</button></div>'};
+  if(a==='stats'||a==='style'||a==='set'){const r=await api('adm_stats');if(!r.ok)return fail(r,'adm_stats');S.ad.st=r;if(a==='set'){const l=await api('adm_ban_list');S.ad.bans=l.ok?l.banned:[]}}
+  if(a==='ch'){const r=await api('adm_ch_list');if(!r.ok)return fail(r,'adm_ch_list');S.ad.ch=r}
   if($('#ab'))$('#ab').innerHTML=({stats:vStats,ch:vCh,style:vStyle,set:vSet})[a]();
   if(a==='stats')document.querySelectorAll('[data-n]').forEach(cnt);
 }
