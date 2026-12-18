@@ -18,7 +18,7 @@ svg.i{width:1.25em;height:1.25em;stroke:currentColor;fill:none;stroke-width:2;st
 @keyframes fl{50%{transform:translate(-14px,12px) scale(1.1)}}
 .hero h1{margin:0;font-size:22px;font-weight:800}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.pill{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:99px;padding:8px 14px;font:700 13px inherit;font-family:inherit;cursor:pointer;display:inline-flex;gap:6px;align-items:center;z-index:1}
+.pill{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:99px;padding:8px 14px;font-weight:700;font-size:13px;font-family:inherit;cursor:pointer;display:inline-flex;gap:6px;align-items:center;z-index:1}
 .pill.s{background:var(--a);border:0}
 .wrap{padding:0 14px;margin-top:-54px;position:relative;z-index:1}
 .card{background:var(--cd);border-radius:26px;padding:18px;box-shadow:var(--sh);margin-bottom:14px;animation:pop .45s cubic-bezier(.2,.9,.3,1.2) both}
@@ -26,7 +26,7 @@ svg.i{width:1.25em;height:1.25em;stroke:currentColor;fill:none;stroke-width:2;st
 .lbl{font-size:11px;letter-spacing:1.2px;color:var(--mut);font-weight:800;text-transform:uppercase}
 .bal{font-size:44px;font-weight:900;margin:4px 0 14px}
 .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.btn{border:0;border-radius:16px;padding:14px;font:800 15px inherit;font-family:inherit;cursor:pointer;transition:transform .12s;display:inline-flex;gap:8px;align-items:center;justify-content:center;color:var(--ink)}
+.btn{border:0;border-radius:16px;padding:14px;font-weight:800;font-size:15px;font-family:inherit;cursor:pointer;transition:transform .12s;display:inline-flex;gap:8px;align-items:center;justify-content:center;color:var(--ink)}
 .btn:active{transform:scale(.96)}.btn[disabled]{opacity:.55}
 .p{background:linear-gradient(180deg,var(--a),var(--a2));color:#fff;box-shadow:0 8px 18px rgba(20,60,170,.3)}
 .g{background:var(--gb);border:1.5px solid var(--ln)}
@@ -57,16 +57,16 @@ h2{margin:0 0 6px;font-size:19px}.mut{color:var(--mut)}
 .empty{text-align:center;padding:14px 6px}.empty svg{width:42px;height:42px;color:var(--a);margin-bottom:6px}
 .link{border:1.5px dashed var(--mut);border-radius:16px;padding:14px;word-break:break-all;font-weight:700;margin:10px 0 12px;background:var(--sf)}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}.stats .card{margin:0;text-align:center;padding:14px}
-.stats b{font-size:26px;display:block}.stats svg{width:26px;height:26px;color:var(--a);margin-bottom:2px}
-input,select{width:100%;border:1.5px solid var(--sf);background:transparent;color:var(--ink);border-radius:14px;padding:12px;font:700 15px inherit;font-family:inherit;margin:6px 0 10px;outline:none}
+.stats b{font-size:26px;display:block}.stats svg{width:26px;height:26px;color:var(--a);display:block;margin:0 auto 4px}
+input,select{width:100%;border:1.5px solid var(--sf);background:transparent;color:var(--ink);border-radius:14px;padding:12px;font-weight:700;font-size:15px;font-family:inherit;margin:6px 0 10px;outline:none}
 input:focus{border-color:var(--a)}input[type=color]{padding:2px;height:46px}
 select option{color:#000}
 nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--cd);padding:8px 4px calc(8px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 20px rgba(0,0,0,.08);z-index:5}
-nav button{flex:1;border:0;background:none;color:var(--mut);font:700 11px inherit;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px;cursor:pointer;position:relative}
+nav button{flex:1;border:0;background:none;color:var(--mut);font-weight:700;font-size:11px;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px;cursor:pointer;position:relative}
 nav button svg{width:24px;height:24px}nav button.on{color:var(--a)}nav button.on svg{animation:pop .35s}
 nav .dot{position:absolute;top:0;right:26%;width:10px;height:10px;border-radius:50%;background:var(--bad)}
-.tabs{display:flex;gap:8px;overflow:auto;margin-bottom:14px;padding:2px}
-.tabs button{border:0;background:var(--cd);color:var(--mut);border-radius:99px;padding:9px 16px;font:800 13px inherit;font-family:inherit;box-shadow:var(--sh);white-space:nowrap;display:flex;gap:6px;align-items:center}
+.tabs{display:flex;gap:6px;overflow:auto;margin-bottom:14px;padding:2px}
+.tabs button{border:0;background:var(--cd);color:var(--mut);border-radius:99px;padding:9px 8px;flex:1;justify-content:center;font-weight:800;font-size:12px;font-family:inherit;box-shadow:var(--sh);white-space:nowrap;display:flex;gap:6px;align-items:center}
 .tabs button.on{background:var(--a);color:#fff}
 .sheet{position:fixed;inset:0;background:rgba(5,10,30,.55);display:flex;align-items:flex-end;z-index:20;animation:fd .2s}
 .sheet>div{background:var(--cd);width:100%;border-radius:28px 28px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));max-height:88vh;overflow:auto;animation:up .3s}
@@ -79,6 +79,23 @@ nav .dot{position:absolute;top:0;right:26%;width:10px;height:10px;border-radius:
 .sw input:checked+i{background:var(--ok)}.sw input:checked+i:after{transform:translateX(20px)}.sw input:disabled+i{opacity:.55}
 .sec{display:flex;justify-content:space-between;align-items:center;margin:16px 4px 8px;font-weight:800}
 .sc{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 12px}.sc i{width:38px;height:38px;border-radius:50%;border:3px solid transparent;cursor:pointer;transition:transform .15s}.sc i.on{border-color:var(--ink);transform:scale(1.12)}
+
+.stp{display:flex;align-items:center;justify-content:center;margin:2px 0 12px}
+.stp b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--sf);color:var(--mut);font-size:14px;transition:.4s}
+.stp b.on{background:var(--a);color:#fff;box-shadow:0 0 0 5px var(--sf)}
+.stp b.dn{background:var(--ok);color:#fff}
+.stp b svg{width:18px;height:18px}
+.stp u{width:46px;height:4px;border-radius:9px;background:var(--sf);margin:0 6px;overflow:hidden;position:relative}
+.stp u.dn:after{content:"";position:absolute;inset:0;background:var(--ok);animation:fillx .6s both}
+@keyframes fillx{from{transform:translateX(-100%)}}
+.ready{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(26,79,209,.18)}}
+.ov{position:fixed;inset:0;background:rgba(5,10,30,.6);display:grid;place-items:center;z-index:40;animation:fd .2s}
+.ov>div{background:var(--cd);border-radius:28px;padding:30px 38px;text-align:center;animation:pop .4s both;min-width:240px}
+.ov svg.big{width:84px;height:84px;stroke:var(--ok);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.ov svg.big circle{stroke-dasharray:152;stroke-dashoffset:152;animation:dr .6s .1s forwards}
+.ov svg.big path{stroke-dasharray:30;stroke-dashoffset:30;animation:dr .4s .55s forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
 </style>
 </head>
 <body>
@@ -131,29 +148,36 @@ function home(){
   const m=S.me,g=S.gate,rc=Array.isArray(m.recent)?m.recent:[];
   return hero(m.brand,'','<button class="pill" onclick="load()">'+ic('refresh')+'Refresh</button>')+'<div class="wrap">'+
   '<div class="card"><div class="row"><span class="lbl">Available balance</span><span class="chip">'+(m.invites||0)+' invites</span></div><div class="bal">'+inr(m.balance)+'</div><div class="btns"><button class="btn p" onclick="wdOpen()">'+ic('down')+'Withdraw</button><button class="btn g" onclick="hist()">'+ic('hist')+'History</button></div></div>'+
-  (g?'<div class="card" style="background:var(--gb);border:1.5px solid var(--ln);cursor:pointer" onclick="go(\'task\')"><span class="tag">'+ic('star')+'ACTION REQUIRED</span><h2 style="margin-top:10px">Join channels to unlock</h2><div class="mut">'+g.done+' of '+g.total+' joined on this step. Tap to continue.</div></div>'
+  (g?'<div class="card" style="background:var(--gb);border:1.5px solid var(--ln);cursor:pointer" onclick="go(\'task\')"><span class="tag">'+ic('star')+'ACTION REQUIRED</span><h2 style="margin-top:10px">Task '+g.step+' of '+g.steps+' pending</h2><div class="mut">'+g.done+' of '+g.total+' channels joined. Tap to continue.</div></div>'
    :'<div class="card" style="background:var(--gb);border:1.5px solid var(--ln)"><span class="tag">'+ic('cc')+'VERIFIED</span><h2 style="margin-top:10px">All channels joined</h2><div class="mut">Your account is unlocked.</div></div>')+
   '<div class="stats"><div class="card">'+ic('chart')+'<span class="lbl">Total earned</span><b>'+inr(m.earned)+'</b></div><div class="card">'+ic('wallet')+'<span class="lbl">Withdrawn</span><b>'+inr(m.withdrawn)+'</b></div></div>'+
   '<div class="sec"><span style="font-size:19px">Recent Withdrawals</span><span class="mut" style="font-size:13px">'+(rc.length?'Live':'')+'</span></div>'+
   (rc.length?rc.slice(0,5).map(x=>'<div class="card" style="padding:12px 16px;margin-bottom:10px"><div class="item" style="padding:0"><div><b>'+esc(x.n)+'</b><div class="mut" style="font-size:13px">'+esc(x.t||'')+'</div></div><span class="amt">'+inr(x.a)+'</span></div></div>').join(''):'<div class="card empty">'+ic('trophy')+'<br><b>No payouts yet</b><div class="mut">Be the first to withdraw. Real payouts appear here.</div></div>')+'</div>';
 }
+function stepper(a,n){let h='';for(let i=1;i<=n;i++){h+=(i>1?'<u class="'+(i<=a?'dn':'')+'"></u>':'')+'<b class="'+(i<a?'dn':i===a?'on':'')+'">'+(i<a?ic('check'):i)+'</b>'}return '<div class="stp">'+h+'</div>'}
 function task(){
   const g=S.gate;
-  if(!g)return hero('Channels','Compulsory join')+'<div class="wrap"><div class="card empty">'+ic('cc')+'<h2>All channels joined</h2><div class="mut">If you leave a channel, this page asks you to join again.</div></div></div>';
-  const pc=g.total?Math.round(g.done/g.total*100):0,last=g.step>=g.steps;
-  return hero('Join Channels','Step '+g.step+' of '+g.steps)+'<div class="wrap"><div class="card" style="text-align:center"><span class="tag">STEP '+g.step+' OF '+g.steps+'</span><h2 style="margin-top:10px">Join Required Channels</h2><div class="mut">Tap each channel and join on Telegram. We verify live.</div></div>'+
+  if(!g)return hero('Tasks','All done')+'<div class="wrap"><div class="card empty">'+ic('cc')+'<h2>All tasks completed</h2><div class="mut">If you leave a channel, this page asks you to join again.</div></div></div>';
+  const last=g.step>=g.steps,rdy=g.total>0&&g.done>=g.total;
+  return hero('Task '+g.step+' of '+g.steps,'Join the channels below, then verify')+'<div class="wrap"><div class="card" style="text-align:center">'+stepper(g.step,g.steps)+'<span class="tag">TASK '+g.step+' OF '+g.steps+'</span><h2 style="margin-top:10px">Join Required Channels</h2><div class="mut">Tap each channel, join on Telegram, then press the button below.</div></div>'+
   '<div class="prog"><b>Progress: '+g.done+'/'+g.total+'</b><span class="mut" style="font-size:13px">Live Telegram Verification</span></div><div class="bar"><i id="pb" style="width:0"></i></div>'+
   '<div class="grid" id="grid">'+g.channels.map((c,i)=>'<div class="ch'+(c.joined?' done':'')+'" style="animation-delay:'+i*60+'ms">'+av(c)+'<b>'+esc(c.title||c.name)+'</b><div class="req '+(c.joined?'k':c.opt?'o':'')+'">'+(c.joined?'JOINED':c.opt?'OPTIONAL':'REQUIRED')+'</div>'+(c.joined?'<button class="btn g" disabled>'+ic('check')+'Joined</button>':'<button class="btn g" onclick="openLink(\''+esc(c.link)+'\')">Join Now</button>')+'</div>').join('')+'</div>'+
-  '<button class="btn p" id="vb" style="width:100%;margin-top:16px;padding:17px;font-size:16px" onclick="check(false)">'+(last?'Verify & Continue':'Verify & Continue to Step '+(g.step+1))+'</button></div>'+'';
+  '<button class="btn p'+(rdy?' ready':'')+'" id="vb" style="width:100%;margin-top:16px;padding:17px;font-size:16px" onclick="check(false)">'+(last?'Complete Task & Go Home':'Verify & Go to Task '+(g.step+1))+'</button></div>';
 }
+function ov(t,sub){const d=document.createElement('div');d.className='ov';d.id='ov';d.innerHTML='<div><svg class="big" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l8 8 15-16"/></svg><h2 style="margin:10px 0 4px">'+t+'</h2><div class="mut">'+sub+'</div></div>';document.body.appendChild(d)}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function check(silent){
-  const b=$('#vb');if(b&&!silent){b.disabled=true;b.textContent='Checking…'}
-  const k=S.gate&&S.gate.key||'start',r=await api('gate',{key:k,fresh:1});
+  if(!S.gate)return;const b=$('#vb');if(b&&!silent){b.disabled=true;b.textContent='Checking…'}
+  const k=S.gate.key||'start',st=S.gate.step,r=await api('gate',{key:k,fresh:1});
   if(!r.ok){if(!silent)toast(r.error||'Error');if(b)b.disabled=false;return}
-  const o=S.gate?S.gate.done+'/'+S.gate.step:'';S.gate=r.gate||null;
-  if(!S.gate){hap('success');toast('Verified. Unlocked!');await load();S.tab='home';render();return}
-  if(!silent){hap('error');toast('Join all required channels first')}
-  if(!silent||S.gate.done+'/'+S.gate.step!==o){render();if(!silent){const e=$('#grid');e&&e.classList.add('shake')}}
+  if(silent){
+    // live update only: the user still presses the button to move to the next task
+    const before=JSON.stringify(S.gate);
+    if(!r.gate||r.gate.step!==st){S.gate.channels.forEach(c=>c.joined=true);S.gate.done=S.gate.total}else S.gate=r.gate;
+    if(JSON.stringify(S.gate)!==before){hap('success');render()}return}
+  if(!r.gate){hap('success');ov('All tasks complete','Taking you home…');await wait(1900);const o=$('#ov');o&&o.remove();await load();S.tab='home';render();return}
+  if(r.gate.step!==st){hap('success');ov('Task '+st+' complete','Opening Task '+r.gate.step+'…');await wait(1500);const o=$('#ov');o&&o.remove();S.gate=r.gate;render();return}
+  S.gate=r.gate;hap('error');toast('Join all required channels first');render();const e=$('#grid');e&&e.classList.add('shake')
 }
 function refer(){
   const m=S.me,l=m.link||('https://t.me/'+BU+'?start='+UID);
@@ -200,18 +224,18 @@ function vStats(){const s=S.ad.st;const T=[['users','Users',s.users,''],['cc','V
   '<div class="card"><div class="item"><span class="mut">Sign-up bonus</span><b>'+inr(s.bonus)+'</b></div><div class="item"><span class="mut">Per refer</span><b>₹'+esc(s.perRef)+'</b></div><div class="item"><span class="mut">Bonuses given</span><b>'+s.bonusCount+'</b></div><div class="item"><span class="mut">Withdraw limits</span><b>'+inr(s.wd.wmin)+' – '+inr(s.wd.wmax)+'</b></div></div>'}
 function vCh(){const d=S.ad.ch,L=d.channels;let h='';
   for(let p=1;p<=d.pages;p++){const cs=L.filter(c=>c.page===p);
-    h+='<div class="sec"><span>Page '+p+' <span class="chip">'+cs.length+'</span></span>'+(d.pages>1?'<button class="pill s" style="background:var(--bad)" onclick="pgDel('+p+')">'+ic('trash')+'</button>':'')+'</div><div class="card" style="padding:6px 16px">'+(cs.length?cs.map(c=>'<div class="item" onclick="mng(\''+esc(c.id)+'\')" style="cursor:pointer">'+av(c,'sm')+'<div style="flex:1;min-width:0"><b>'+esc(c.title)+'</b><div class="mut" style="font-size:12px">'+esc(c.name)+' · '+c.jc+' joined</div></div>'+ic('cog')+'</div>').join(''):'<div class="empty mut">No channels on this page</div>')+'</div>'}
-  h+='<div class="btns"><button class="btn p" onclick="chAdd()">'+ic('plus')+'Add channel</button><button class="btn g" onclick="pgAdd()">'+ic('plus')+'Add page</button></div>'+
+    h+='<div class="sec"><span>Task '+p+' <span class="chip">'+cs.length+'</span></span><span style="display:flex;gap:6px"><button class="pill s" onclick="chAdd('+p+')">'+ic('plus')+'Channel</button>'+(d.pages>1?'<button class="pill s" style="background:var(--bad)" onclick="pgDel('+p+')">'+ic('trash')+'</button>':'')+'</span></div><div class="card" style="padding:6px 16px">'+(cs.length?cs.map(c=>'<div class="item" onclick="mng(\''+esc(c.id)+'\')" style="cursor:pointer">'+av(c,'sm')+'<div style="flex:1;min-width:0"><b>'+esc(c.title)+'</b><div class="mut" style="font-size:12px">'+esc(c.name)+' · '+c.jc+' joined</div></div>'+ic('cog')+'</div>').join(''):'<div class="empty mut">No channels in this task yet</div>')+'</div>'}
+  h+='<div class="btns"><button class="btn p" onclick="chAdd()">'+ic('plus')+'Add channel</button><button class="btn g" onclick="pgAdd()">'+ic('plus')+'Add task page</button></div>'+
   '<div class="sec"><span>Where the join gate shows</span></div><div class="card">'+GK.map(k=>{const g=d.gates[k[0]]||{on:false},lk=d.locked.indexOf(k[0])>-1;return '<div class="item"><span>'+k[1]+'</span><label class="sw"><input type="checkbox" '+(g.on||lk?'checked':'')+(lk?' disabled':'')+' onchange="gate(\''+k[0]+'\',this.checked)"><i></i></label></div>'}).join('')+'</div>';return h}
 async function gate(k,on){if(await call('adm_gate_set',{key:k,on:on},'Saved'))adminLoad()}
 async function pgAdd(){if(await call('adm_page_add',{},'Page added'))adminLoad()}
 async function pgDel(p){if(await call('adm_page_del',{page:p},'Page removed'))adminLoad()}
-function chAdd(){const n=S.ad.ch.pages;sheet('<h2>Add channel</h2><div class="mut">Public: @username. Private: chat id (-100…). The bot must be admin there.</div><input id="c1" placeholder="@username or -100123…"><input id="c2" placeholder="Invite link (optional)"><div class="item"><span>Use join-request link</span><label class="sw"><input id="c3" type="checkbox"><i></i></label></div><select id="c4">'+Array.from({length:n},(_,i)=>'<option value="'+(i+1)+'">Page '+(i+1)+'</option>').join('')+'</select><button class="btn p" id="cb" style="width:100%" onclick="chAddGo()">Add</button>')}
+function chAdd(pre){const n=S.ad.ch.pages;pre=+pre||1;sheet('<h2>Add channel</h2><div class="mut">Users complete Task 1 first, then Task 2 and so on. Public: @username. Private: chat id (-100…). The bot must be admin there.</div><input id="c1" placeholder="@username or -100123…"><input id="c2" placeholder="Invite link (optional)"><div class="item"><span>Use join-request link</span><label class="sw"><input id="c3" type="checkbox"><i></i></label></div><select id="c4">'+Array.from({length:n},(_,i)=>'<option value="'+(i+1)+'"'+(i+1===pre?' selected':'')+'>Task '+(i+1)+'</option>').join('')+'</select><button class="btn p" id="cb" style="width:100%" onclick="chAddGo()">Add</button>')}
 async function chAddGo(){const b=$('#cb');b.disabled=true;const r=await call('adm_ch_add',{ref:$('#c1').value,link:$('#c2').value,req:$('#c3').checked,page:+$('#c4').value});b.disabled=false;if(!r)return;closeSheet();hap('success');toast(r.warn?'Added. No invite link found, set one.':'Added: '+r.title);adminLoad()}
 function mng(id){const c=S.ad.ch.channels.find(x=>x.id===id);if(!c)return;
   sheet('<div class="row" style="justify-content:flex-start">'+av(c,'sm')+'<div><h2 style="margin:0">'+esc(c.title)+'</h2><div class="mut">'+esc(c.name)+'</div></div></div><div id="ck" class="card" style="box-shadow:none;background:var(--sf);margin:14px 0"><div class="mut">Bot admin & members</div><button class="btn g" style="margin-top:8px" onclick="ck(\''+esc(id)+'\')">'+ic('refresh')+'Check now</button></div>'+
   '<div class="btns"><button class="btn g" onclick="mv(\''+esc(id)+'\',\'up\')">'+ic('up')+'Move up</button><button class="btn g" onclick="mv(\''+esc(id)+'\',\'down\')">'+ic('down')+'Move down</button></div>'+
-  '<div class="lbl" style="margin-top:14px">Page</div><div class="row"><input id="mp" type="number" min="1" value="'+c.page+'" style="margin:6px 0"><button class="btn p" style="padding:12px 18px" onclick="mpg(\''+esc(id)+'\')">Set</button></div>'+
+  '<div class="lbl" style="margin-top:14px">Task page</div><div class="row"><input id="mp" type="number" min="1" value="'+c.page+'" style="margin:6px 0"><button class="btn p" style="padding:12px 18px" onclick="mpg(\''+esc(id)+'\')">Set</button></div>'+
   '<div class="lbl">Join link</div><input id="ml" value="'+esc(c.link)+'"><div class="btns"><button class="btn p" onclick="ml(\''+esc(id)+'\')">'+ic('link')+'Save link</button><button class="btn g" onclick="rl(\''+esc(id)+'\')">Request link</button></div>'+
   '<button class="btn r" id="dl" style="width:100%;margin-top:14px" onclick="del(\''+esc(id)+'\')">'+ic('trash')+'Delete channel</button>')}
 async function ck(id){const r=await call('adm_ch_check',{id:id});if(!r)return;$('#ck').innerHTML='<div class="item"><span>Bot is admin</span><b style="color:var(--'+(r.botok?'ok':'bad')+')">'+(r.botok?'Yes':'No')+'</b></div><div class="item"><span>Members</span><b>'+(r.members==null?'?':r.members)+'</b></div><div class="item"><span>Joined via app</span><b>'+r.jc+'</b></div>'}
