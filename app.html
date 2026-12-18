@@ -105,6 +105,7 @@ nav .dot{position:absolute;top:0;right:26%;width:10px;height:10px;border-radius:
 const tg=window.Telegram&&Telegram.WebApp;if(tg){tg.ready();tg.expand();try{document.documentElement.dataset.t=tg.colorScheme}catch(e){}}
 const Q=new URLSearchParams(location.search),API=Q.get('api')||'',UID=Q.get('u')||(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user?String(tg.initDataUnsafe.user.id):'');
 const BU=Q.get('bu')||'';
+const isAdm=()=>!!(S.me&&(S.me.admin||Q.get('ad')==='1'));
 let S={me:null,gate:null,tab:'home',at:'stats',ad:{}},poll=null;
 const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const inr=n=>'₹'+Number(n||0).toFixed(2);
@@ -133,7 +134,7 @@ async function load(){
 }
 function render(){
   const m=S.me;if(!m)return;const t=S.tab;
-  const T=[['home','Home'],['task','Task'],['refer','Refer'],['acc','Account']];if(m.admin)T.push(['admin','Admin']);
+  const T=[['home','Home'],['task','Task'],['refer','Refer'],['acc','Account']];if(isAdm())T.push(['admin','Admin']);
   $('#nav').innerHTML=T.map(([k,l])=>'<button class="'+(t===k?'on':'')+'" onclick="go(\''+k+'\')">'+(k==='task'&&S.gate?'<i class="dot"></i>':'')+ic(k)+l+'</button>').join('');
   $('#app').innerHTML=({home:home,task:task,refer:refer,acc:acc,admin:admin})[t]();
   clearInterval(poll);if(t==='task'&&S.gate)poll=setInterval(()=>{if(!document.hidden)check(true)},5000);
@@ -189,7 +190,7 @@ async function share(){if(!await guard('btn_share'))return;const l=S.me.link||('
 function acc(){
   const m=S.me,so=(m.social||[]).map(s=>'<div class="item"><span>'+esc(s.n)+'</span><button class="pill s" onclick="openLink(\''+esc(s.u)+'\')">Open</button></div>').join('');
   return hero('Account','')+'<div class="wrap"><div class="card">'+[['User ID',UID],['Member since',m.since||'-'],['Balance',inr(m.balance)],['Withdrawn',inr(m.withdrawn)]].map(x=>'<div class="item"><span class="mut">'+x[0]+'</span><b>'+esc(x[1])+'</b></div>').join('')+'</div>'+
-  '<div class="mut" style="text-align:center;font-size:12px;margin:0 0 14px">Page v3 · ID '+esc(UID)+' · Admin: '+(m.admin?'yes':'no')+'</div>'+(so||m.channel?'<div class="card"><h2>Support</h2>'+(m.channel?'<div class="item"><span>Support channel</span><button class="pill s" onclick="openLink(\''+esc(m.channel)+'\')">Open</button></div>':'')+so+'</div>':'')+'</div>';
+  '<div class="mut" style="text-align:center;font-size:12px;margin:0 0 14px">Page v4 · ID '+esc(UID)+' · Admin: '+(isAdm()?'yes':'no')+' (server '+m.admin+', link '+(Q.get('ad')||'-')+')</div>'+(so||m.channel?'<div class="card"><h2>Support</h2>'+(m.channel?'<div class="item"><span>Support channel</span><button class="pill s" onclick="openLink(\''+esc(m.channel)+'\')">Open</button></div>':'')+so+'</div>':'')+'</div>';
 }
 function hist(){const a=S.me.activity||[];sheet('<h2>History</h2>'+(a.length?a.map(x=>'<div class="item"><div><b>'+esc(x.t)+'</b><div class="mut" style="font-size:12px">'+esc(x.d||'')+' '+esc(x.tm||'')+'</div></div><span class="amt'+(x.a<0?' n':'')+'">'+(x.a>0?'+':'')+inr(x.a)+'</span></div>').join(''):'<div class="empty mut">No activity yet.</div>'))}
 async function wdOpen(){
