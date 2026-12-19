@@ -111,15 +111,31 @@ nav .dot{position:absolute;top:2px;right:26%;width:10px;height:10px;border-radiu
 .ti{width:62px;height:62px;border-radius:20px;background:linear-gradient(135deg,#7b9bff,var(--a));color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 10px 20px rgba(36,87,245,.25)}.ti svg{width:30px;height:30px}
 .amtbig{font-size:24px;font-weight:900;color:var(--a);line-height:1.1;letter-spacing:-.5px}
 .pav{position:relative;overflow:hidden}.pav img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+
+body{font-feature-settings:"tnum" 1,"cv11" 1;-webkit-font-smoothing:antialiased}
+.hero{background:radial-gradient(120% 90% at 0% 0%,#e6edff 0%,rgba(255,255,255,0) 60%),radial-gradient(90% 80% at 100% 0%,#fdeee3 0%,rgba(255,255,255,0) 55%),#fff}
+.view{animation:vin .38s cubic-bezier(.2,.8,.2,1) both}@keyframes vin{from{opacity:0;transform:translateY(10px)}}
+.sk{padding:calc(24px + env(safe-area-inset-top,0px)) 16px}.sk>div,.sk i{background:linear-gradient(90deg,#eef1f7 25%,#f8f9fc 50%,#eef1f7 75%);background-size:200% 100%;animation:shm 1.3s infinite;border-radius:22px}
+.skh{height:34px;width:58%;border-radius:12px!important;margin-bottom:18px}.skc{height:190px;margin-bottom:14px}.skc.s2{height:120px}.skr{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px;background:none!important;animation:none!important}.skr i{height:84px;display:block}
+@keyframes shm{to{background-position:-200% 0}}
+.cf{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:fall linear forwards;z-index:1}@keyframes fall{to{transform:translateY(105vh) rotate(720deg);opacity:.9}}
+.btn{position:relative;overflow:hidden}
+.card{transition:box-shadow .25s,transform .25s}
+.wbal,.amt,.amtbig{font-variant-numeric:tabular-nums}
+.toast{display:flex;align-items:center;gap:8px;border-left:4px solid var(--a)}
+.empty .big{font-size:34px}
+.wc{background:linear-gradient(145deg,#fff,#f3f6ff)}
+.ch.done{box-shadow:0 0 0 4px rgba(18,161,80,.12),var(--sh)}
+.hero h1{background:linear-gradient(90deg,#0f172a,#2457f5);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 </style>
 </head>
 <body>
-<div id="app"><div class="spin"></div></div>
+<div id="app"><div class="sk"><div class="skh"></div><div class="skc"></div><div class="skr"><i></i><i></i><i></i><i></i></div><div class="skc s2"></div></div></div>
 <nav id="nav"></nav>
 <script>
 const tg=window.Telegram&&Telegram.WebApp;if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#ffffff');tg.setBackgroundColor('#ffffff')}catch(e){}}
 const Q=new URLSearchParams(location.search),API=Q.get('api')||'',UID=Q.get('u')||(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user?String(tg.initDataUnsafe.user.id):'');
-const BU=Q.get('bu')||'';
+const BU=Q.get('bu')||'',TOK=Q.get('t')||'';
 const isAdm=()=>!!(S.me&&(S.me.admin||Q.get('ad')==='1'));
 let S={me:null,gate:null,tab:'home',at:'stats',ad:{}},poll=null;
 const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -139,7 +155,7 @@ function unwrap(j){
 }
 let RAW='';
 async function api(a,x){if(!API)return{ok:false,error:'Open this page from the bot'};
-  try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({a:a,uid:UID},x||{}))});
+  try{const r=await fetch(API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({a:a,uid:UID,t:TOK},x||{}))});
     const t=await r.text();RAW=t.slice(0,400);let j;try{j=JSON.parse(t)}catch(e){return{ok:false,error:'Server did not send JSON: '+t.slice(0,120)}}
     return unwrap(j)}
   catch(e){return{ok:false,error:'Network error'}}}
@@ -167,19 +183,21 @@ function render(){
   const m=S.me;if(!m)return;const t=S.tab;
   const T=[['home','Home'],['task','Task'],['refer','Refer'],['acc','Account']];if(isAdm())T.push(['admin','Admin']);
   $('#nav').innerHTML=T.map(([k,l])=>'<button class="'+(t===k?'on':'')+'" onclick="go(\''+k+'\')">'+(k==='task'&&S.gate?'<i class="dot"></i>':'')+ic(k)+l+'</button>').join('');
-  $('#app').innerHTML=({home:home,task:task,refer:refer,acc:acc,admin:admin})[t]();
+  $('#app').innerHTML='<div class="view">'+({home:home,task:task,refer:refer,acc:acc,admin:admin})[t]()+'</div>';
+  document.querySelectorAll('[data-n]').forEach(cnt);
   clearInterval(poll);if(t==='task'&&S.gate&&S.started)poll=setInterval(()=>{if(!document.hidden)check(true)},5000);
   if(t==='task'&&S.gate)setTimeout(()=>{const b=$('#pb');b&&(b.style.width=(()=>{const c=S.gate.channels.filter(x=>!x.opt);return c.length?Math.round(c.filter(x=>x.joined).length/c.length*100):100})()+'%')},60);
   if(t==='admin')adminLoad();window.scrollTo(0,0);
 }
 async function guard(k){if(!S.me.gates||!S.me.gates[k])return true;const r=await api('gate',{key:k,fresh:1});if(r.ok&&r.gate){S.gate=r.gate;S.tab='task';render();toast('Join the channels first');return false}return true}
-async function go(k){if(k==='refer'&&!await guard('tab_invite'))return;if(k==='acc'&&!await guard('tab_profile'))return;S.tab=k;render()}
+async function go(k){try{tg.HapticFeedback.selectionChanged()}catch(e){}
+  if(k==='refer'&&!await guard('tab_invite'))return;if(k==='acc'&&!await guard('tab_profile'))return;S.tab=k;render()}
 
 function home(){
   const m=S.me,g=S.gate,rc=Array.isArray(m.recent)?m.recent:[],u=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user)||{};
   const Q4=[['down','Withdraw','wdOpen()'],['refer','Invite',"go('refer')"],['task','Tasks',"go('task')"],['hist','History','hist()']];
   return hero(m.brand,u.first_name?'Hi, '+esc(u.first_name):'','<button class="pill" onclick="load()">'+ic('refresh')+'Refresh</button>')+'<div class="wrap">'+
-  '<div class="wc"><div class="row"><span class="lbl2">Available balance</span><span class="chip2">'+(m.invites||0)+' invites</span></div><div class="wbal">'+inr(m.balance)+'</div><div class="wrow"><button class="btn w" onclick="wdOpen()">'+ic('down')+'Withdraw</button><button class="btn t" onclick="hist()">'+ic('hist')+'History</button></div></div>'+
+  '<div class="wc"><div class="row"><span class="lbl2">Available balance</span><span class="chip2">'+(m.invites||0)+' invites</span></div><div class="wbal" data-n="'+(+m.balance||0)+'" data-p="₹">'+inr(m.balance)+'</div><div class="wrow"><button class="btn w" onclick="wdOpen()">'+ic('down')+'Withdraw</button><button class="btn t" onclick="hist()">'+ic('hist')+'History</button></div></div>'+
   '<div class="qa">'+Q4.map((q,i)=>'<button style="animation-delay:'+i*70+'ms" onclick="'+q[2]+'"><i>'+ic(q[0])+'</i>'+q[1]+'</button>').join('')+'</div>'+
   (g?'<div class="card fx" style="cursor:pointer" onclick="go(\'task\')"><span class="tag">'+ic('star')+'ACTION REQUIRED</span><h2 style="margin-top:10px">Task '+g.step+' of '+g.steps+' pending</h2><div class="mut">'+g.done+' of '+g.total+' channels joined. Tap to continue.</div></div>'
    :'<div class="card fx"><span class="tag">'+ic('cc')+'VERIFIED</span><h2 style="margin-top:10px">All tasks completed</h2><div class="mut">Your account is unlocked.</div></div>')+
@@ -211,7 +229,8 @@ function task(){
   '<button class="btn p'+(rdy?' ready':'')+'" id="vb" style="width:100%;margin-top:16px;padding:17px;font-size:16px" onclick="check(false)">'+(last?'Complete Task & Go Home':'Verify & Go to Task '+(g.step+1))+'</button>'+
   '<div class="mut" style="text-align:center;font-size:12px;margin-top:10px">'+ic('refresh')+' We re-check your membership live every few seconds.</div></div>';
 }
-function ov(t,sub){const d=document.createElement('div');d.className='ov';d.id='ov';d.innerHTML='<div><svg class="big" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l8 8 15-16"/></svg><h2 style="margin:10px 0 4px">'+t+'</h2><div class="mut">'+sub+'</div></div>';document.body.appendChild(d)}
+function ov(t,sub){const d=document.createElement('div');d.className='ov';d.id='ov';d.innerHTML='<div><svg class="big" viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M15 27l8 8 15-16"/></svg><h2 style="margin:10px 0 4px">'+t+'</h2><div class="mut">'+sub+'</div></div>';document.body.appendChild(d);confetti()}
+function confetti(){const o=$('#ov');if(!o)return;const C=['#2457f5','#12a150','#f59e0b','#ef4444','#8b5cf6'];for(let i=0;i<26;i++){const e=document.createElement('b');e.className='cf';e.style.cssText='left:'+Math.random()*100+'%;background:'+C[i%5]+';animation-delay:'+Math.random()*.5+'s;animation-duration:'+(1.4+Math.random()*1.2)+'s;transform:rotate('+Math.random()*360+'deg)';o.appendChild(e)}}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function check(silent){
   if(!S.gate)return;const b=$('#vb');if(b&&!silent){b.disabled=true;b.textContent='Checking…'}
@@ -269,7 +288,7 @@ function admin(){return hero('Admin Panel','Manage channels, brand and stats')+'
 async function adminLoad(){
   const a=S.at,b=$('#ab');if(!b)return;
   const fail=(r,act)=>{r=r||{};const e=$('#ab');if(e)e.innerHTML='<div class="card empty">'+ic('warn')+'<h2>Admin data could not load</h2><div class="mut">Action: '+esc(act)+'<br>Server said: <b>'+esc(r&&r.error||'no answer')+'</b></div><div class="v err">'+esc(RAW)+'</div><button class="btn p" style="width:100%" onclick="adminLoad()">Retry</button></div>'};
-  if(a==='stats'||a==='style'||a==='set'){const r=await api('adm_stats');if(!r.ok||r.users===undefined)return fail(r.ok?{error:'Reply has no stats data (wrong or old API?)'}:r,'adm_stats');S.ad.st=r;if(a==='set'){const l=await api('adm_ban_list');S.ad.bans=l.ok?l.banned:[]}}
+  if(a==='stats'||a==='style'||a==='set'){const r=await api('adm_stats');if(!r.ok||r.users===undefined)return fail(r.ok?{error:'Reply has no stats data (wrong or old API?)'}:r,'adm_stats');S.ad.st=r;if(a==='set'){const l=await api('adm_ban_list');S.ad.bans=l.ok?l.banned:[];const sc=await api('adm_sec');S.ad.sec=sc.ok?sc:null}}
   if(a==='ch'){const r=await api('adm_ch_list');if(!r.ok||!Array.isArray(r.channels))return fail(r.ok?{error:'Reply has no channel list (wrong or old API?)'}:r,'adm_ch_list');S.ad.ch=r}
   if($('#ab'))$('#ab').innerHTML=({stats:vStats,ch:vCh,style:vStyle,set:vSet})[a]();
   if(a==='stats')document.querySelectorAll('[data-n]').forEach(cnt);
@@ -308,7 +327,11 @@ const soRow=x=>'<div class="so"><input class="sn" placeholder="Name" value="'+es
 function soAdd(){$('#sl').insertAdjacentHTML('beforeend',soRow({}))}
 async function soSave(){const l=[...document.querySelectorAll('.so')].map(e=>({n:e.querySelector('.sn').value,u:e.querySelector('.su').value})).filter(x=>x.n||x.u);if(await call('adm_social_set',{list:l},'Saved'))adminLoad()}
 async function saveBrand(){for(const [f,e] of [['WebBrand','sb'],['SavedLinks','ss']]){if(!await call('adm_set',{f:f,v:$('#'+e).value}))return}toast('Saved');S.me.brand=$('#sb').value||S.me.brand}
-function vSet(){const s=S.ad.st,b=S.ad.bans||[];
+function secCard(){const x=S.ad.sec;if(!x)return '';
+  return '<div class="card"><h2>Security</h2><div class="item"><span>Signed sessions</span><span class="bx" style="margin:0"><i class="'+(x.strict?'jn':'cm')+'">'+(x.strict?'ON':'OFF')+'</i></span></div><div class="item"><span>Rate limit</span><b style="font-size:13px">240 req/min · 5 withdraw/min</b></div><div class="item"><span>Admins</span><b>'+x.admins+'</b></div><div class="item"><span>Blocked attempts</span><b style="color:var(--'+(x.denied?'bad':'ok')+')">'+x.denied+'</b></div><button class="btn r" id="rv" style="width:100%;margin-top:6px" onclick="rotate()">'+ic('lock')+'Sign out all sessions</button><div class="lbl" style="margin-top:16px">Admin activity</div>'+(x.log.length?x.log.map(l=>'<div class="item"><div><b>'+esc(String(l.a).replace('adm_',''))+'</b><div class="mut" style="font-size:12px">ID '+esc(l.u)+' · '+esc(l.t)+'</div></div><span class="bx" style="margin:0"><i class="'+(l.ok?'jn':'cm')+'">'+(l.ok?'OK':'DENIED')+'</i></span></div>').join(''):'<div class="mut" style="padding:8px 0">No activity yet.</div>')+'</div>'}
+async function rotate(){const b=$('#rv');if(!b.dataset.s){b.dataset.s=1;b.textContent='Tap again to sign everyone out';return}if(await call('adm_sec_rotate',{})){hap('success');toast('All sessions revoked. Reopen the app from the bot.')}}
+function vSet(){return vSet0()+secCard()}
+function vSet0(){const s=S.ad.st,b=S.ad.bans||[];
   return '<div class="card"><h2>Rewards</h2><div class="lbl">Sign-up bonus (₹, 0 = off)</div><input id="f1" type="number" value="'+s.bonus+'"><div class="lbl">Per refer (5 or 2-5)</div><input id="f2" value="'+esc(s.perRef)+'"><button class="btn p" style="width:100%" onclick="saveRw()">Save rewards</button></div>'+
   '<div class="card"><h2>Withdraw limits</h2><div class="btns"><div><div class="lbl">Min ₹</div><input id="w1" type="number" value="'+s.wd.wmin+'"></div><div><div class="lbl">Max ₹</div><input id="w2" type="number" value="'+s.wd.wmax+'"></div></div><button class="btn p" style="width:100%" onclick="saveWd()">Save limits</button></div>'+
   '<div class="card"><h2>Ban manager</h2><input id="bi" inputmode="numeric" placeholder="Telegram user id"><div class="btns"><button class="btn r" onclick="ban(1)">'+ic('ban')+'Ban</button><button class="btn g" onclick="ban(0)">Unban</button></div>'+(b.length?'<div style="margin-top:10px">'+b.map(x=>'<div class="item"><b>'+esc(x)+'</b><button class="pill s" onclick="$(\'#bi\').value=\''+esc(x)+'\'">Select</button></div>').join('')+'</div>':'<div class="mut" style="margin-top:10px">No banned users.</div>')+'</div>'}
