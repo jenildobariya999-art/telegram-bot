@@ -108,6 +108,9 @@ nav .dot{position:absolute;top:2px;right:26%;width:10px;height:10px;border-radiu
 .sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 14px}.sum div{background:var(--sf);border-radius:14px;padding:10px 4px}.sum b{display:block;font-size:18px}.sum span{font-size:10px;letter-spacing:.8px;color:var(--mut);font-weight:800;text-transform:uppercase}
 .fx{background:linear-gradient(135deg,#f5f8ff,#fff)}
 .err{white-space:pre-wrap;word-break:break-all;font:600 11px ui-monospace,monospace;text-align:left;max-height:140px;overflow:auto}
+.ti{width:62px;height:62px;border-radius:20px;background:linear-gradient(135deg,#7b9bff,var(--a));color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 10px 20px rgba(36,87,245,.25)}.ti svg{width:30px;height:30px}
+.amtbig{font-size:24px;font-weight:900;color:var(--a);line-height:1.1;letter-spacing:-.5px}
+.pav{position:relative;overflow:hidden}.pav img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:inherit}
 </style>
 </head>
 <body>
@@ -151,6 +154,7 @@ const av=(c,s)=>'<div class="av '+(s||'')+'">'+PLANE+(c.av?'<img src="https://t.
 const hero=(t,s,r)=>'<div class="hero"><div class="row"><h1>'+esc(t)+'</h1>'+(r||'')+'</div>'+(s?'<div class="sub">'+s+'</div>':'')+'</div>';
 
 async function load(){
+  S.started=0;
   const r=await api('me');
   if(!r.ok){$('#app').innerHTML='<div class="wrap" style="margin-top:80px"><div class="card empty">'+ic('warn')+'<h2>'+esc(r.error||'Error')+'</h2></div></div>';return}
   if(r.balance===undefined&&!r.banned){$('#app').innerHTML='<div class="wrap" style="margin-top:80px"><div class="card empty">'+ic('warn')+'<h2>Unexpected server reply</h2><div class="mut">The page got an answer it does not understand. Send this text to the developer:</div><div class="v err">'+esc(RAW)+'</div><button class="btn p" style="width:100%" onclick="load()">Retry</button></div></div>';$('#nav').innerHTML='';return}
@@ -164,7 +168,7 @@ function render(){
   const T=[['home','Home'],['task','Task'],['refer','Refer'],['acc','Account']];if(isAdm())T.push(['admin','Admin']);
   $('#nav').innerHTML=T.map(([k,l])=>'<button class="'+(t===k?'on':'')+'" onclick="go(\''+k+'\')">'+(k==='task'&&S.gate?'<i class="dot"></i>':'')+ic(k)+l+'</button>').join('');
   $('#app').innerHTML=({home:home,task:task,refer:refer,acc:acc,admin:admin})[t]();
-  clearInterval(poll);if(t==='task'&&S.gate)poll=setInterval(()=>{if(!document.hidden)check(true)},5000);
+  clearInterval(poll);if(t==='task'&&S.gate&&S.started)poll=setInterval(()=>{if(!document.hidden)check(true)},5000);
   if(t==='task'&&S.gate)setTimeout(()=>{const b=$('#pb');b&&(b.style.width=(()=>{const c=S.gate.channels.filter(x=>!x.opt);return c.length?Math.round(c.filter(x=>x.joined).length/c.length*100):100})()+'%')},60);
   if(t==='admin')adminLoad();window.scrollTo(0,0);
 }
@@ -184,12 +188,20 @@ function home(){
   (rc.length?rc.slice(0,5).map(x=>'<div class="card" style="padding:12px 16px;margin-bottom:10px"><div class="item" style="padding:0"><div><b>'+esc(x.n)+'</b><div class="mut" style="font-size:13px">'+esc(x.t||'')+'</div></div><span class="amt">'+inr(x.a)+'</span></div></div>').join(''):'<div class="card empty">'+ic('trophy')+'<br><b>No payouts yet</b><div class="mut">Be the first to withdraw. Real payouts appear here.</div></div>')+'</div>';
 }
 function stepper(a,n){let h='';for(let i=1;i<=n;i++){h+=(i>1?'<u class="'+(i<=a?'dn':'')+'"></u>':'')+'<b class="'+(i<a?'dn':i===a?'on':'')+'">'+(i<a?ic('check'):i)+'</b>'}return '<div class="stp">'+h+'</div>'}
+function intro(g){
+  const b=+S.me.bonus||0,n=g.steps;
+  const st=[['Tap <b>Start Task</b> below.'],['Join all <b>compulsory channels</b> across <b>'+n+' verification step'+(n>1?'s':'')+'</b>. Optional ones can be skipped.'],['We verify your Telegram membership <b>live, in real time</b>.'],['Withdrawals <b>unlock</b>'+(b?' and your <b>₹'+b.toFixed(0)+' welcome bonus</b> is ready to withdraw':'')+'.']];
+  return hero('Start Task','Complete the task to unlock withdrawals')+'<div class="wrap"><div class="card"><div class="row" style="gap:14px"><div class="ti">'+ic('star')+'</div><div style="flex:1;min-width:0"><span class="tag">REQUIRED TASK</span><h2 style="margin:6px 0 2px">Join & Unlock</h2><div class="mut">Complete the channel task to unlock withdrawals</div></div>'+(b?'<div style="text-align:right"><div class="amtbig">₹'+b.toFixed(0)+'</div><div class="lbl" style="font-size:10px">IN WALLET</div></div>':'')+'</div></div>'+
+  '<div class="card"><div class="row"><span class="tag">ACTION REQUIRED</span>'+(b?'<b style="color:var(--ok)">'+inr(b)+' in wallet</b>':'')+'</div><h2 style="margin-top:14px">Join All Channels To Unlock</h2><ol class="steps">'+st.map((x,i)=>'<li><span>'+(i+1)+'</span><div>'+x[0]+'</div></li>').join('')+'</ol></div>'+
+  '<button class="btn p ready" style="width:100%;padding:17px;font-size:16px" onclick="S.started=1;render()">'+ic('send')+' Start Task & Unlock Withdrawals</button></div>';
+}
 function task(){
   const g=S.gate;
+  if(g&&!S.started)return intro(g);
   if(!g)return hero('Tasks','All done')+'<div class="wrap"><div class="card empty">'+ic('cc')+'<h2>All tasks completed</h2><div class="mut">If you leave a compulsory channel, this page asks you to join again.</div></div></div>';
   const cs=g.channels,cm=cs.filter(c=>!c.opt),op=cs.filter(c=>c.opt),cj=cm.filter(c=>c.joined).length,last=g.step>=g.steps,rdy=cj>=cm.length;
   const pc=cm.length?Math.round(cj/cm.length*100):100;
-  return hero('Task '+g.step+' of '+g.steps,'Join the channels to start using the bot')+'<div class="wrap">'+
+  return hero('Task '+g.step+' of '+g.steps,'Join the channels to start using the bot','<button class="pill" onclick="S.started=0;render()">'+ic('chev','')+'Back</button>')+'<div class="wrap">'+
   '<div class="card notice">'+ic('lock')+'<div><b>Compulsory channels</b><div class="mut">The bot works only after you join every compulsory channel. Optional channels are recommended but you can skip them.</div></div></div>'+
   '<div class="card" style="text-align:center">'+stepper(g.step,g.steps)+'<div class="sum"><div><b>'+cm.length+'</b><span>Compulsory</span></div><div><b>'+op.length+'</b><span>Optional</span></div><div><b>'+cj+'/'+cm.length+'</b><span>Joined</span></div></div>'+
   '<div class="prog"><b>'+pc+'% complete</b><span class="mut" style="font-size:13px">Live verification</span></div><div class="bar"><i id="pb" style="width:0"></i></div></div>'+
@@ -223,10 +235,11 @@ function refer(){
 }
 async function share(){if(!await guard('btn_share'))return;const l=S.me.link||('https://t.me/'+BU+'?start='+UID);openLink('https://t.me/share/url?url='+encodeURIComponent(l)+'&text='+encodeURIComponent('Join and earn rewards'))}
 function irow(ic_,t,v,act){return '<div class="irow"'+(act?' onclick="'+act+'"':'')+'><i>'+ic(ic_)+'</i><div><small>'+t+'</small><b>'+esc(v)+'</b></div>'+(act?ic('chev'):'')+'</div>'}
+function phErr(e){if(!e.dataset.f&&e.dataset.alt){e.dataset.f=1;e.src=e.dataset.alt}else e.remove()}
 function acc(){
   const m=S.me,u=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user)||{},nm=u.first_name||'User',un=u.username?'@'+u.username:'',l=m.link||('https://t.me/'+BU+'?start='+UID);
   const sup=(m.channel?irow('headset','Support channel',m.channel,"openLink('"+esc(m.channel)+"')"):'')+(m.social||[]).map(x=>irow('globe',esc(x.n),x.u,"openLink('"+esc(x.u)+"')")).join('');
-  return hero('Account','Your profile')+'<div class="wrap"><div class="card" style="text-align:center"><div class="pav">'+esc(nm.charAt(0).toUpperCase())+'</div><h2 style="margin:0">'+esc(nm)+'</h2><div class="mut">'+esc(un||'ID '+UID)+'</div>'+
+  return hero('Account','Your profile')+'<div class="wrap"><div class="card" style="text-align:center"><div class="pav">'+esc(nm.charAt(0).toUpperCase())+(u.photo_url?'<img src="'+esc(u.photo_url)+'" data-alt="'+(u.username?'https://t.me/i/userpic/320/'+esc(u.username)+'.jpg':'')+'" referrerpolicy="no-referrer" alt="" onerror="phErr(this)">':(u.username?'<img src="https://t.me/i/userpic/320/'+esc(u.username)+'.jpg" referrerpolicy="no-referrer" alt="" onerror="this.remove()">':''))+'</div><h2 style="margin:0">'+esc(nm)+'</h2><div class="mut">'+esc(un||'ID '+UID)+'</div>'+
   '<div style="margin-top:8px"><span class="bdg">'+ic('cc')+(S.gate?'PENDING TASKS':'VERIFIED')+'</span>'+(isAdm()?'<span class="bdg ad">'+ic('admin')+'ADMIN</span>':'')+'</div></div>'+
   '<div class="st3"><div class="card"><span>Balance</span><b>'+inr(m.balance)+'</b></div><div class="card"><span>Earned</span><b>'+inr(m.earned)+'</b></div><div class="card"><span>Invites</span><b>'+(m.invites||0)+'</b></div></div>'+
   '<div class="card" style="padding:6px 16px">'+irow('acc','User ID',UID,"copy('"+esc(UID)+"')")+irow('gift','Member since',m.since||'-')+irow('ch','Bot','@'+(m.bot||BU),"openLink('https://t.me/"+esc(m.bot||BU)+"')")+irow('link','Referral link',l,"copy('"+esc(l)+"')")+'</div>'+
