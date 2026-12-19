@@ -156,7 +156,7 @@ async function load(){
   if(r.balance===undefined&&!r.banned){$('#app').innerHTML='<div class="wrap" style="margin-top:80px"><div class="card empty">'+ic('warn')+'<h2>Unexpected server reply</h2><div class="mut">The page got an answer it does not understand. Send this text to the developer:</div><div class="v err">'+esc(RAW)+'</div><button class="btn p" style="width:100%" onclick="load()">Retry</button></div></div>';$('#nav').innerHTML='';return}
   S.me=r;S.gate=r.gate||null;
   if(r.banned){$('#app').innerHTML='<div class="wrap" style="margin-top:80px"><div class="card empty">'+ic('ban')+'<h2>Account banned</h2></div></div>';return}
-  if(S.gate)S.tab='task';render();
+  S.tab='home';render();
   if(r.welcome)toast('Sign-up bonus '+inr(r.welcome)+' added');
 }
 function render(){
@@ -169,8 +169,7 @@ function render(){
   if(t==='admin')adminLoad();window.scrollTo(0,0);
 }
 async function guard(k){if(!S.me.gates||!S.me.gates[k])return true;const r=await api('gate',{key:k,fresh:1});if(r.ok&&r.gate){S.gate=r.gate;S.tab='task';render();toast('Join the channels first');return false}return true}
-async function go(k){if(S.gate&&k!=='task'&&k!=='admin'){toast('Join the required channels first');k='task'}
-  if(k==='refer'&&!await guard('tab_invite'))return;if(k==='acc'&&!await guard('tab_profile'))return;S.tab=k;render()}
+async function go(k){if(k==='refer'&&!await guard('tab_invite'))return;if(k==='acc'&&!await guard('tab_profile'))return;S.tab=k;render()}
 
 function home(){
   const m=S.me,g=S.gate,rc=Array.isArray(m.recent)?m.recent:[],u=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user)||{};
