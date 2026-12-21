@@ -85,6 +85,7 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;color:var(--m);text
 <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v5M12 18h.01"/></symbol>
 <symbol id="i-pause" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></symbol>
 </defs></svg>
+<script>window.onerror=function(m,u,l){var a=document.getElementById('app');if(a)a.innerHTML='<div style="padding:24px;text-align:center;color:#eafff5"><h3>Page error</h3><p style="color:#86a89a;word-break:break-all">'+m+' (line '+l+')</p><button onclick="location.reload()" style="padding:12px 20px;border:0;border-radius:12px;background:#2be08c;font-weight:800">Reload</button></div>'}</script>
 <div id="app"><div class="sk"></div><div class="sk"></div><div class="sk" style="height:250px"></div></div>
 <script>
 const Q=new URLSearchParams(location.search),A=Q.get('api'),T=Q.get('t'),U=Q.get('u');
@@ -94,9 +95,13 @@ const R=n=>'₹'+(Math.round((+n||0)*100)/100);
 const I=(n,c='')=>`<svg class="ic ${c}"><use href="#i-${n}"/></svg>`;
 const hap=t=>{try{tg.HapticFeedback.impactOccurred(t||'light')}catch(e){}};
 let ME={},MS={},tab='play',busy=false,RAW='';
+const BU=Q.get('bu')||'',LINK='https://t.me/'+BU+'?start='+U;
+const clean=o=>{const r={};for(const k in o)if(o[k]!==undefined&&o[k]!==null)r[k]=o[k];return r};
+const fixME=r=>Object.assign({brand:Q.get('bn')||BU||'Kick Mine',bot:BU,balance:+Q.get('b')||0,invites:+Q.get('i')||0,earned:+Q.get('e')||0,since:Q.get('s')||'',link:LINK,channel:Q.get('ch')||'',recent:[],activity:[],social:[],withdrawn:0,admin:Q.get('ad')==='1'},clean(r));
+const fixMS=r=>Object.assign({ok:true,lo:10,hi:50,picks:3,left:0,refs:0,unl:0,max:5,per:1,more:true,picked:{},done:true,rounds:0,won:0,hist:[],balance:ME.balance||0,link:ME.link||LINK},clean(r));
 // The bot can wrap its answer ({ok:true,result:{...}} / data / a JSON string). Find the real payload.
-function unwrap(j){if(j&&typeof j==='object'&&!Array.isArray(j)){for(const k of Object.keys(j)){let v=j[k];if(typeof v==='string'&&v[0]==='{'){try{v=JSON.parse(v)}catch(e){}}if(v&&typeof v==='object'&&!Array.isArray(v)&&'ok' in v)return v}}}return j}
-async function api(a,x={}){try{const r=await fetch(A,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a,uid:U,t:T,...x})});const tx=await r.text();RAW=tx.slice(0,400);let j;try{j=JSON.parse(tx)}catch(e){return{ok:false,error:'Bad reply from bot'}}return unwrap(j)||{ok:false,error:'Empty reply'}}catch(e){return{ok:false,error:'Network error'}}}
+function unwrap(j){if(j&&typeof j==='object'&&!Array.isArray(j)){for(const k of Object.keys(j)){let v=j[k];if(typeof v==='string'&&v[0]==='{'){try{v=JSON.parse(v)}catch(e){}}if(v&&typeof v==='object'&&!Array.isArray(v)&&'ok' in v)return v}}return j}
+async function api(a,x={},try_=0){try{const ac=new AbortController(),to=setTimeout(()=>ac.abort(),15000);const r=await fetch(A,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a,uid:U,t:T,...x}),signal:ac.signal});clearTimeout(to);const tx=await r.text();RAW=tx.slice(0,400);let j;try{j=JSON.parse(tx)}catch(e){return{ok:false,error:'Bad reply from bot'}}return unwrap(j)||{ok:false,error:'Empty reply'}}catch(e){if(try_<1)return api(a,x,1);return{ok:false,error:'Network error. Check internet and reload'}}}
 function toast(m,e){const d=document.createElement('div');d.className='toast'+(e?' e':'');d.innerHTML=I(e?'warn':'check')+'<span>'+esc(m)+'</span>';document.body.appendChild(d);hap(e?'heavy':'light');setTimeout(()=>{d.classList.add('out');setTimeout(()=>d.remove(),300)},2500)}
 function openL(u){if(tg&&/^https:\/\/t\.me/.test(u))tg.openTelegramLink(u);else if(tg)tg.openLink(u);else window.open(u,'_blank')}
 function shell(h){$('#app').innerHTML='<div class="pg">'+h+'</div>';scrollTo(0,0)}
@@ -130,7 +135,7 @@ async function pick(i){
   if(busy)return;if(MS.done&&MS.left<=0){hap('heavy');return toast('No plays left. Invite friends to unlock more',1)}
   busy=true;hap();const old=MS.balance||0;const r=await api('mines_pick',{i});busy=false;
   if(r.gate)return gate(r.gate);if(!r.ok)return toast(r.error,1);
-  MS=r;const el=$('#t'+i);if(!el)return render();
+  MS=fixMS(r);const el=$('#t'+i);if(!el)return render();
   const b=el.getBoundingClientRect(),x=b.left+b.width/2,y=b.top+b.height/2;
   el.outerHTML=tileHtml(i,MS.picked);burst(x,y,MS.done?40:14);floatTxt(x,y,'+'+R(r.gem));hap('medium');
   count($('#bal'),old,MS.balance);$('#pl').textContent=MS.done?MS.left:'Live';$('#stt').innerHTML=status();
@@ -139,7 +144,7 @@ async function pick(i){
 
 // ---------- withdraw ----------
 async function wd(){
-  const [i,m]=await Promise.all([api('wd_info'),api('me')]);ME=m.ok?m:ME;
+  const [i,m]=await Promise.all([api('wd_info'),api('me')]);ME=m.ok?fixME(m):ME;
   return `${head()}<div class="card glass"><small class="muted">Available balance</small><div class="big2">${R(i.balance)}</div>
   <div class="row"><div><small class="muted">Total won</small><br><b>${R(MS.won)}</b></div><div><small class="muted">Paid out</small><br><b>${R(i.withdrawn)}</b></div></div></div>
   ${i.on?`<div class="card glass"><h3>${I('wallet')}Withdraw</h3><div class="muted">Min ${R(i.min)} · Max ${R(i.max)}${i.refNeed?` · Needs ${i.refNeed} invites`:''}</div><input id="amt" type="number" placeholder="Amount"><button class="btn" onclick="doWd()">${I('send')} Withdraw</button></div>`:`<div class="card glass"><h3>${I('pause')}Withdrawals paused</h3><div class="muted">Withdrawals are paused for now. Your balance is safe.</div></div>`}
@@ -154,13 +159,13 @@ function inv(){
   const step=(ic,t,s)=>`<div class="li"><div class="bub">${I(ic)}</div><div class="n"><b>${t}</b><small>${s}</small></div></div>`;
   return `${head()}<div class="row"><div class="st glass"><small>Friends joined</small><b>${MS.refs||0}</b></div><div class="st glass"><small>Plays unlocked</small><b>${MS.unl||0}/${MS.max||0}</b></div><div class="st glass"><small>Next play</small><b style="color:var(--gold)">${MS.more?'1 left':'Maxed'}</b></div></div>
   <div class="card glass"><h3>How it works</h3>${step('send','Share your link','Send it on Telegram, WhatsApp or anywhere.')}${step('user','Friend joins &amp; verifies','They verify once and join the required channels.')}${step('gem','Extra Mines play unlocks',`Every verified friend unlocks +${MS.per||1} extra round. Up to ${MS.max||0} bonus plays.`)}</div>
-  <button class="btn" onclick="share()">${I('send')} Share invite link</button><button class="btn s" style="margin-top:8px" onclick="navigator.clipboard&&navigator.clipboard.writeText(MS.link);toast('Link copied')">${I('copy')} Copy link</button>`;
+  <button class="btn" onclick="share()">${I('send')} Share invite link</button><button class="btn s" style="margin-top:8px" onclick="navigator.clipboard&&navigator.clipboard.writeText(MS.link||LINK);toast('Link copied')">${I('copy')} Copy link</button>`;
 }
-function share(){openL('https://t.me/share/url?url='+encodeURIComponent(MS.link)+'&text='+encodeURIComponent('Play Kick Mine and win real rewards!'))}
+function share(){openL('https://t.me/share/url?url='+encodeURIComponent(MS.link||LINK)+'&text='+encodeURIComponent('Play Kick Mine and win real rewards!'))}
 
 // ---------- history ----------
 async function his(){
-  const m=await api('me');if(m.ok)ME=m;
+  const m=await api('me');if(m.ok)ME=fixME(m);
   return `${head()}<div class="row"><div class="st glass"><small>Rounds</small><b>${MS.rounds||0}</b></div><div class="st glass"><small>Wins</small><b>${MS.rounds||0}</b></div><div class="st glass hl"><small>Won</small><b style="color:var(--a)">${R(MS.won)}</b></div></div>
   <div class="card glass"><h3>${I('gem')}Rounds</h3>${(MS.hist||[]).map(h=>`<div class="li"><div class="bub">${I('coin','f')}</div><div class="n"><b>Round won</b><small>${h.n} tiles · ${esc(h.d)}</small></div><span class="pos">+${R(h.a)}</span></div>`).join('')||'<div class="muted">No rounds yet</div>'}</div>
   <div class="card glass"><h3>${I('wallet')}Wallet activity</h3>${(ME.activity||[]).map(a=>`<div class="li"><div class="bub">${I(a.a<0?'send':'gem')}</div><div class="n"><b>${esc(a.t)}</b><small>${esc(a.d)}</small></div><span class="${a.a<0?'neg':'pos'}">${a.a<0?'-':'+'}${R(Math.abs(a.a))}</span></div>`).join('')||'<div class="muted">Nothing yet</div>'}</div>`;
@@ -168,7 +173,7 @@ async function his(){
 
 // ---------- profile ----------
 async function prof(){
-  const m=await api('me');if(m.ok)ME=m;
+  const m=await api('me');if(m.ok)ME=fixME(m);
   const soc=(ME.social||[]).map(s=>`<button class="btn s sm" style="margin:3px 4px 0 0" onclick="openL('${esc(s.u)}')">${esc(s.n)} ${I('ext')}</button>`).join('');
   return `${head()}<div class="card glass"><h3>${I('me')}My profile</h3>
   <div class="li"><div class="n"><small>Telegram ID</small><b>${esc(U)}</b></div></div>
@@ -187,20 +192,20 @@ async function adm(){
   const [s,g,c]=await Promise.all([api('adm_stats'),api('adm_mines_get'),api('adm_ch_list')]);
   if(!s.ok||!g.ok||!c.ok)return `${head()}<div class="card glass mid">${I('warn','big')}<p>${esc(s.error||g.error||c.error||'Admin data failed')}</p></div>`;
   const f=(k,l,v,t='number')=>`<label class="muted">${l}</label><input id="${k}" type="${t}" value="${esc(v)}">`;
-  return `${head()}<div class="row"><div class="st glass"><small>Users</small><b>${s.users}</b></div><div class="st glass"><small>Verified</small><b>${s.verified}</b></div><div class="st glass hl"><small>Paid out</small><b>${R(s.withdrawn)}</b></div></div>
+  return `${head()}<div class="row"><div class="st glass"><small>Users</small><b>${s.users||0}</b></div><div class="st glass"><small>Verified</small><b>${s.verified||0}</b></div><div class="st glass hl"><small>Paid out</small><b>${R(s.withdrawn)}</b></div></div>
   <div class="card glass"><div class="sw"><div><b>Force join on bot /start</b><div class="muted">OFF = users go straight to the app. The app still shows its own channel page.</div></div><input type="checkbox" class="tg" ${g.startGate?'checked':''} onchange="sgSet(this.checked)"></div></div>
   <div class="card glass"><h3>${I('send')}Channel force (${c.channels.length})</h3>${c.channels.map(x=>`<div class="li"><div class="n"><b>${esc(x.title)}</b><small>${esc(x.name)} · page ${x.page} · joined ${x.jc}</small></div><button class="btn s sm" onclick="ch('adm_ch_opt','${x.id}')">${x.opt?'Optional':'Required'}</button><button class="btn r sm" onclick="ch('adm_ch_del','${x.id}')">${I('x')}</button></div>`).join('')||'<div class="muted">No channels yet</div>'}
   <h3 style="margin-top:14px">Add channel</h3><input id="cr" placeholder="@username or -100… chat id"><input id="cp" type="number" value="1" placeholder="Page">
   <label class="muted"><input type="checkbox" id="co" style="width:auto"> Optional</label> &nbsp; <label class="muted"><input type="checkbox" id="cq" style="width:auto"> Join-request link</label>
   <div class="muted" style="margin:6px 0">Bot must be admin in the channel.</div><button class="btn" onclick="chAdd()">Add channel</button></div>
   <div class="card glass"><h3>${I('gem')}Mines settings</h3>${f('MinesMin','Prize minimum ₹',g.cfg.MinesMin)}${f('MinesMax','Prize maximum ₹',g.cfg.MinesMax)}${f('MinesPicks','Picks per round',g.cfg.MinesPicks)}${f('MinesFree','Free plays per user',g.cfg.MinesFree)}${f('MinesPerInvite','Plays per invited friend',g.cfg.MinesPerInvite)}${f('MinesMaxBonus','Max bonus plays',g.cfg.MinesMaxBonus)}<button class="btn" onclick="mset()" style="margin-top:6px">Save game settings</button></div>
-  <div class="card glass"><h3>${I('wallet')}Wallet &amp; rewards</h3>${f('wmin','Minimum withdraw ₹',s.wd.wmin)}${f('wmax','Maximum withdraw ₹',s.wd.wmax)}${f('sb','Sign-up bonus ₹ (0 = off)',s.bonus)}${f('pr','Reward per invite (5 or 2-5)',s.perRef,'text')}<button class="btn" onclick="wset()" style="margin-top:6px">Save wallet settings</button></div>
+  <div class="card glass"><h3>${I('wallet')}Wallet &amp; rewards</h3>${f('wmin','Minimum withdraw ₹',(s.wd||{}).wmin??5)}${f('wmax','Maximum withdraw ₹',(s.wd||{}).wmax??10)}${f('sb','Sign-up bonus ₹ (0 = off)',s.bonus||0)}${f('pr','Reward per invite (5 or 2-5)',s.perRef||0,'text')}<button class="btn" onclick="wset()" style="margin-top:6px">Save wallet settings</button></div>
   <div class="card glass"><h3>${I('shield')}Ban / unban user</h3><input id="bid" type="number" placeholder="Telegram user id"><div class="row"><button class="btn r" onclick="ban('adm_ban')">Ban</button><button class="btn s" onclick="ban('adm_unban')">Unban</button></div></div>`;
 }
 async function sgSet(on){const r=await api('adm_start_gate',{on});toast(r.ok?('/start force join '+(r.on?'ON':'OFF')):r.error,!r.ok)}
 async function ch(a,id){const r=await api(a,{id});if(!r.ok)return toast(r.error,1);render()}
 async function chAdd(){const r=await api('adm_ch_add',{ref:$('#cr').value,page:$('#cp').value,opt:$('#co').checked,req:$('#cq').checked});if(!r.ok)return toast(r.error,1);toast('Added '+r.title);render()}
-async function mset(){const x={};['MinesMin','MinesMax','MinesPicks','MinesFree','MinesPerInvite','MinesMaxBonus'].forEach(k=>x[k]=$('#'+k).value);const r=await api('adm_mines_set',x);toast(r.ok?'Saved':r.error,!r.ok);if(r.ok)MS=await api('mines_state')}
+async function mset(){const x={};['MinesMin','MinesMax','MinesPicks','MinesFree','MinesPerInvite','MinesMaxBonus'].forEach(k=>x[k]=$('#'+k).value);const r=await api('adm_mines_set',x);toast(r.ok?'Saved':r.error,!r.ok);if(r.ok)MS=fixMS(await api('mines_state'))}
 async function wset(){let r=await api('adm_wd_set',{wmin:$('#wmin').value,wmax:$('#wmax').value});if(!r.ok)return toast(r.error,1);r=await api('adm_set',{f:'StartBonus',v:$('#sb').value});if(!r.ok)return toast(r.error,1);r=await api('adm_set',{f:'PerRefer',v:$('#pr').value});toast(r.ok?'Saved':r.error,!r.ok)}
 async function ban(a){const r=await api(a,{id:$('#bid').value});toast(r.ok?'Done':r.error,!r.ok)}
 
@@ -208,14 +213,14 @@ async function ban(a){const r=await api(a,{id:$('#bid').value});toast(r.ok?'Done
 function diag(t){shell(`<div class="card glass mid">${I('warn','big')}<h3 style="justify-content:center">${esc(t)}</h3><pre>${esc(RAW)}</pre></div>`)}
 async function boot(){
   if(!A||!U)return shell(`<div class="mid">${I('warn','big')}<p>Open this page from the bot's Open App button.</p></div>`);
-  ME=await api('me');
+  ME=await api('me');if(ME.ok)ME=fixME(ME);
   if(!ME.ok)return shell(`<div class="card glass mid">${I('warn','big')}<p>${esc(ME.error||'Error')}</p></div>`);
   if(ME.banned)return shell(`<div class="mid">${I('lock','big')}<p>Your account is banned.</p></div>`);
-  if(!('bot' in ME))return diag('Unexpected reply from /WebAPI');
+  if(!('bot' in ME)&&!('balance' in ME))return diag('Unexpected reply from /WebAPI');
   if(ME.gate)return gate(ME.gate);
   MS=await api('mines_state');
-  if(!MS.ok)return shell(`<div class="card glass mid">${I('warn','big')}<p>${esc(MS.error)}</p></div>`);
-  if(!('lo' in MS))return diag('Mines data missing');
+  if(!MS.ok)return shell(`<div class="card glass mid">${I('warn','big')}<p>${esc(MS.error)}</p><button class="btn" onclick="boot()">Retry</button></div>`);
+  MS=fixMS(MS);
   tab='play';await render();
   if(ME.welcome){toast('Sign-up bonus '+R(ME.welcome)+' added!');burst(innerWidth/2,160,40)}
 }
