@@ -1,32 +1,33 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#050f0b">
+<meta name="theme-color" content="#0b0720">
 <title>Kick Mine</title>
-<script>window.onerror=function(m,u,l){var a=document.getElementById('app');if(a)a.innerHTML='<div style="padding:24px;text-align:center;color:#eafff5"><h3>Page error</h3><p style="color:#86a89a;word-break:break-all">'+m+' (line '+l+')</p><button onclick="location.reload()" style="padding:12px 20px;border:0;border-radius:12px;background:#2be08c;font-weight:800">Reload</button></div>'}</script>
+<script>window.onerror=function(m,u,l){var a=document.getElementById('app');if(a)a.innerHTML='<div style="padding:24px;text-align:center;color:#eafff5"><h3>Page error</h3><p style="color:#86a89a;word-break:break-all">'+m+' (line '+l+')</p><button onclick="location.reload()" style="padding:12px 20px;border:0;border-radius:12px;background:#ff4fa3;font-weight:800">Reload</button></div>'}</script>
 <script src="https://telegram.org/js/telegram-web-app.js" async></script>
 <style>
-:root{--bg:#050f0b;--a:#2be08c;--a2:#0fa968;--gold:#ffc857;--red:#ff4d5a;--t:#eafff5;--m:#86a89a;--card:#0e1f18;--bd:#ffffff1c}
+:root{--bg:#0b0720;--a:#ff4fa3;--a2:#7c3aed;--gold:#ffc857;--red:#ff4d5a;--t:#f6f0ff;--m:#a99dcc;--card:#171033;--bd:#ffffff1c}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg)}
-body{color:var(--t);font:14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:12px 12px calc(96px + env(safe-area-inset-bottom));overflow-x:hidden;min-height:100vh;background:radial-gradient(500px 300px at 0 -40px,#0fa96833,transparent),radial-gradient(420px 300px at 100% 100%,#c98a0026,transparent),var(--bg);background-attachment:fixed}
+body{margin:0;display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden;color:var(--t);font:14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(500px 300px at 0 -40px,#7c3aed55,transparent),radial-gradient(420px 300px at 100% 100%,#ff4fa326,transparent),var(--bg)}
+#app{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:12px 12px 16px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px;flex:none}.ic.f{fill:currentColor;fill-opacity:.22}.ic.big{width:46px;height:46px}
 .pg{animation:in .22s ease-out}@keyframes in{from{opacity:0;transform:translateY(8px)}}
-.top{display:flex;align-items:center;gap:11px;border-radius:20px;padding:11px 12px;background:linear-gradient(135deg,#2be08c2e,#ffc85714);border:1px solid var(--bd)}
-.av{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--a),var(--a2));color:#052016;display:grid;place-items:center;box-shadow:0 0 18px #2be08c66}
+.top{display:flex;align-items:center;gap:11px;border-radius:20px;padding:11px 12px;background:linear-gradient(135deg,#ff4fa32e,#ffc85714);border:1px solid var(--bd)}
+.av{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--a),var(--a2));color:#ffffff;display:grid;place-items:center;box-shadow:0 0 18px #ff4fa366}
 .top b{font-size:15px}.top small{color:var(--m);display:block}
 .chip{margin-left:auto;background:#0009;border:1px solid var(--bd);border-radius:20px;padding:7px 13px 7px 9px;font-weight:800;display:flex;align-items:center;gap:6px;color:var(--gold)}
 .row{display:flex;gap:8px;margin:10px 0}.row>*{flex:1;min-width:0}
-.st{border-radius:16px;padding:10px 11px;background:var(--card);border:1px solid var(--bd)}.st.hl{border-color:#2be08c88;background:#0f2e21}
+.st{border-radius:16px;padding:10px 11px;background:var(--card);border:1px solid var(--bd)}.st.hl{border-color:#ff4fa388;background:#2a1556}
 .st small{color:var(--m);font-size:11px;display:flex;gap:4px;align-items:center}.st b{display:block;font-size:17px;margin-top:3px}
 .card{border-radius:20px;padding:14px;margin:10px 0;background:var(--card);border:1px solid var(--bd)}
 .card h3{margin:0 0 8px;font-size:15px;display:flex;align-items:center;gap:7px}
-.tag{font-size:11px;border-radius:12px;padding:3px 9px;background:#2be08c29;color:var(--a);margin-left:6px;display:inline-flex;gap:4px;align-items:center}.tag.o{background:#ffffff14;color:var(--m)}
+.tag{font-size:11px;border-radius:12px;padding:3px 9px;background:#ff4fa329;color:var(--a);margin-left:6px;display:inline-flex;gap:4px;align-items:center}.tag.o{background:#ffffff14;color:var(--m)}
 .pips{display:flex;gap:5px;margin-top:6px}.pip{width:15px;height:15px;border-radius:50%;background:#ffffff1a;transition:.2s}.pip.on{background:var(--a);box-shadow:0 0 10px var(--a)}
 .lad{display:flex;gap:6px;margin:2px 0 4px}.lad span{flex:1;text-align:center;padding:5px 0;border-radius:10px;background:#ffffff0d;color:var(--m);font-weight:800;font-size:12px}
-.lad .d{background:#2be08c26;color:var(--a)}.lad .x{background:#ffc85726;color:var(--gold);box-shadow:inset 0 0 0 1px #ffc85766}
+.lad .d{background:#ff4fa326;color:var(--a)}.lad .x{background:#ffc85726;color:var(--gold);box-shadow:inset 0 0 0 1px #ffc85766}
 .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
-.tile{aspect-ratio:1;border:1px solid var(--bd);border-radius:14px;background:linear-gradient(160deg,#ffffff1c,#ffffff06);color:#6f9585;display:grid;place-items:center;font-size:10px;font-weight:800;line-height:1.1;padding:0;transition:transform .1s;position:relative}
+.tile{aspect-ratio:1;border:1px solid var(--bd);border-radius:14px;background:linear-gradient(160deg,#ffffff1c,#ffffff06);color:#8d7fb8;display:grid;place-items:center;font-size:10px;font-weight:800;line-height:1.1;padding:0;transition:transform .1s;position:relative}
 .tile:active:not(:disabled){transform:scale(.9)}.tile:disabled{opacity:.55}
 .tile.ld{animation:pls .5s infinite}@keyframes pls{50%{opacity:.4}}
 .tile.on{background:radial-gradient(circle at 50% 30%,hsl(var(--h) 90% 55%/.4),hsl(var(--h) 80% 30%/.15));border-color:hsl(var(--h) 90% 60%/.75);color:hsl(var(--h) 90% 66%);box-shadow:0 0 14px hsl(var(--h) 90% 55%/.4);opacity:1}
@@ -37,23 +38,23 @@ body{color:var(--t);font:14px/1.4 system-ui,-apple-system,Segoe UI,Roboto,sans-s
 .tile.hit{opacity:1;background:radial-gradient(circle,#ff4d5a88,#ff4d5a22);border-color:var(--red);box-shadow:0 0 20px var(--red);animation:boom .5s}
 @keyframes boom{30%{transform:scale(1.3)}}
 .shk{animation:shk .4s}@keyframes shk{20%{transform:translateX(-7px)}60%{transform:translateX(7px)}}
-.ban{border-radius:16px;padding:13px;margin-top:12px;text-align:center;animation:in .3s}.ban.w{background:#2be08c1f;border:1px solid #2be08c66}.ban.l{background:#ff4d5a1f;border:1px solid #ff4d5a66}
+.ban{border-radius:16px;padding:13px;margin-top:12px;text-align:center;animation:in .3s}.ban.w{background:#ff4fa31f;border:1px solid #ff4fa366}.ban.l{background:#ff4d5a1f;border:1px solid #ff4d5a66}
 .ban b{font-size:17px;display:block}
-.btn{border:0;border-radius:15px;padding:13px;font-weight:800;font-size:14px;color:#052016;background:linear-gradient(180deg,#3dffa2,#12b873);width:100%;display:flex;gap:7px;align-items:center;justify-content:center;transition:transform .1s;box-shadow:0 6px 18px #2be08c33}
-.btn:active{transform:scale(.97)}.btn.y{background:linear-gradient(180deg,#ffe08a,#f0a81f);box-shadow:0 6px 18px #ffc85733}
+.btn{border:0;border-radius:15px;padding:13px;font-weight:800;font-size:14px;color:#ffffff;background:linear-gradient(180deg,#ff86c4,#e0287f);width:100%;display:flex;gap:7px;align-items:center;justify-content:center;transition:transform .1s;box-shadow:0 6px 18px #ff4fa333}
+.btn:active{transform:scale(.97)}.btn.y{color:#3a2300;background:linear-gradient(180deg,#ffe08a,#f0a81f);box-shadow:0 6px 18px #ffc85733}
 .btn.s{background:#ffffff14;color:var(--t);box-shadow:none;border:1px solid var(--bd)}.btn.r{background:var(--red);color:#fff;box-shadow:none}
 .btn:disabled{opacity:.5}.sm{padding:7px 10px;font-size:12px;border-radius:10px;width:auto}
 .cash{margin-top:12px;font-size:16px;padding:15px;animation:cp 1.6s infinite}@keyframes cp{50%{box-shadow:0 0 26px #ffc85788}}
 input{width:100%;border:1px solid var(--bd);border-radius:12px;padding:11px;font-size:14px;background:#0007;color:var(--t);margin:4px 0;outline:0}input:focus{border-color:var(--a)}
 .li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--bd)}.li:first-of-type{border-top:0}
 .li .n{flex:1;min-width:0}.li small{color:var(--m);display:block;word-break:break-all}
-.bub{width:34px;height:34px;border-radius:11px;background:#2be08c24;color:var(--a);display:grid;place-items:center;flex:none}.bub.r{background:#ff4d5a24;color:var(--red)}
+.bub{width:34px;height:34px;border-radius:11px;background:#ff4fa324;color:var(--a);display:grid;place-items:center;flex:none}.bub.r{background:#ff4d5a24;color:var(--red)}
 .pos{color:var(--a);font-weight:800}.neg{color:#ff7a84;font-weight:800}
-.nav{position:fixed;left:0;right:0;bottom:0;background:#050f0bee;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--bd);display:flex;padding:8px 6px calc(8px + env(safe-area-inset-bottom));gap:2px;z-index:5}
+.nav{flex:none;background:#0b0720f2;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--bd);display:flex;padding:8px 6px calc(8px + env(safe-area-inset-bottom));gap:2px;z-index:5}
 .nav button{flex:1;min-width:0;border:0;background:none;padding:7px 0 6px;border-radius:14px;color:var(--m);font-size:10.5px;font-weight:700;position:relative}
 .nav .ic{display:block;margin:0 auto 3px;width:22px;height:22px}
-.nav button.on{color:var(--a);background:linear-gradient(180deg,#2be08c33,#2be08c0a)}.nav button.on:before{content:"";position:absolute;top:-9px;left:30%;right:30%;height:3px;border-radius:3px;background:var(--a);box-shadow:0 0 10px var(--a)}
-.toast{position:fixed;left:14px;right:14px;top:calc(12px + env(safe-area-inset-top));background:#0b2219;border:1px solid var(--bd);border-radius:14px;padding:12px;box-shadow:0 8px 28px #000a;z-index:30;border-left:4px solid var(--a);display:flex;gap:8px;align-items:center;animation:drop .3s}
+.nav button.on{color:var(--a);background:linear-gradient(180deg,#ff4fa333,#ff4fa30a)}.nav button.on:before{content:"";position:absolute;top:-9px;left:30%;right:30%;height:3px;border-radius:3px;background:var(--a);box-shadow:0 0 10px var(--a)}
+.toast{position:fixed;left:14px;right:14px;top:calc(12px + env(safe-area-inset-top));background:#1d1245;border:1px solid var(--bd);border-radius:14px;padding:12px;box-shadow:0 8px 28px #000a;z-index:30;border-left:4px solid var(--a);display:flex;gap:8px;align-items:center;animation:drop .3s}
 .toast.e{border-left-color:var(--red)}.toast.out{opacity:0;transform:translateY(-20px);transition:.25s}@keyframes drop{from{transform:translateY(-70px);opacity:0}}
 .mid{text-align:center;padding:26px 10px}.mid .ic.big{color:var(--a)}
 .cf{position:fixed;width:8px;height:12px;border-radius:2px;pointer-events:none;z-index:40;animation:fly .9s ease-out forwards}@keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
@@ -63,6 +64,23 @@ input{width:100%;border:1px solid var(--bd);border-radius:12px;padding:11px;font
 .tg{appearance:none;-webkit-appearance:none;width:48px!important;height:27px;border-radius:14px;background:#ffffff22;position:relative;transition:.2s;border:0;padding:0;margin:0;flex:none}.tg:after{content:"";position:absolute;top:3px;left:3px;width:21px;height:21px;border-radius:50%;background:#fff;transition:.2s}.tg:checked{background:var(--a2)}.tg:checked:after{left:24px}
 .big2{font-size:34px;font-weight:900;background:linear-gradient(90deg,var(--a),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
 pre{white-space:pre-wrap;word-break:break-all;font-size:11px;color:var(--m);text-align:left}
+#nav:empty{display:none}
+.tile{background:linear-gradient(160deg,#3d2c7d,#241752);border:1px solid #5b46ab;box-shadow:0 4px 0 #120a30,inset 0 1px 0 #ffffff30}
+.tile:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 #120a30}
+.tile .q{width:34%;height:34%;border-radius:50%;background:radial-gradient(circle,#ffffff66,#ffffff00 70%)}
+.ban.w{background:#ffc8571f;border-color:#ffc85766}
+.hero{background:linear-gradient(135deg,#3b1d7a,#6a1f6f);border-color:#ffffff2a}
+.hero2{text-align:center;padding:22px 14px;border-radius:24px;background:linear-gradient(160deg,#4a2196,#a21d73);border:1px solid #ffffff30;box-shadow:0 10px 40px #7c3aed55}
+.hero2 h2{margin:8px 0 4px;font-size:24px}.hero2 p{margin:0;color:#ffe9f6;opacity:.9}
+.gift{display:inline-grid;place-items:center;width:78px;height:78px;border-radius:24px;background:#ffffff22;color:var(--gold);animation:flt 2.4s ease-in-out infinite}.gift .ic{width:44px;height:44px}
+@keyframes flt{50%{transform:translateY(-8px) rotate(-4deg)}}
+.ben{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px}.ben span{background:#0000003a;border-radius:20px;padding:5px 10px;font-size:11.5px;font-weight:700;display:flex;gap:5px;align-items:center}
+.bar{height:10px;border-radius:6px;background:#ffffff18;margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--a),var(--gold));transition:width .5s}
+.avt{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,var(--a2),var(--a));display:grid;place-items:center;font-weight:900;flex:none}
+.cta{margin-top:12px;font-size:16px;padding:15px;animation:cp 1.6s infinite}
+.pl{animation:cp 1.4s infinite}
+.promo{display:flex;align-items:center;gap:10px;padding:10px 12px;background:linear-gradient(135deg,#2a1556,#4a1f5f)}
+.pill{font-size:11px;font-weight:800;border-radius:12px;padding:3px 9px;text-transform:capitalize;background:#ffc8572a;color:var(--gold)}.pill.paid{background:#3ddc9729;color:#4be3a2}.pill.rejected{background:#ff4d5a29;color:#ff7a84}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -86,50 +104,55 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;color:var(--m);text
 <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v5M12 18h.01"/></symbol>
 <symbol id="i-pause" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></symbol>
 </defs></svg>
-<div id="app"></div>
+<div id="app"></div><div id="nav" class="nav"></div>
 <script>
 const Q=new URLSearchParams(location.search),A=Q.get('api'),T=Q.get('t'),U=Q.get('u');
-const tg=window.Telegram&&Telegram.WebApp;if(tg){try{tg.ready();tg.expand();tg.setHeaderColor('#050f0b');tg.setBackgroundColor('#050f0b')}catch(e){}}
+const tg=window.Telegram&&Telegram.WebApp;if(tg){try{tg.ready();tg.expand();try{tg.disableVerticalSwipes()}catch(e){}tg.setHeaderColor('#0b0720');tg.setBackgroundColor('#0b0720')}catch(e){}}
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const R=n=>'₹'+(Math.round((+n||0)*100)/100);
 const I=(n,c='')=>`<svg class="ic ${c}"><use href="#i-${n}"/></svg>`;
 const hap=t=>{try{Telegram.WebApp.HapticFeedback.impactOccurred(t||'light')}catch(e){}};
 const BU=Q.get('bu')||'',LINK='https://t.me/'+BU+'?start='+U,CK='km5_'+U;
 const clean=o=>{const r={};for(const k in o)if(o[k]!==undefined&&o[k]!==null)r[k]=o[k];return r};
-let ME={},MS={},WD={},ADM=null,GATE=null,tab='play',busy=false,NEW=-1,RAW='';
+let ME={},MS={},WD={},UH={list:[],upi:''},ADM=null,GATE=null,tab='play',busy=false,NEW=-1,RAW='';
 const fixME=r=>Object.assign({brand:Q.get('bn')||BU||'Kick Mine',bot:BU,balance:+Q.get('b')||0,invites:+Q.get('i')||0,earned:+Q.get('e')||0,since:Q.get('s')||'',link:LINK,channel:Q.get('ch')||'',recent:[],activity:[],social:[],withdrawn:0,admin:Q.get('ad')==='1'},clean(r));
 const fixMS=r=>Object.assign({ok:true,lo:10,hi:50,picks:3,mines:5,mult:[1,1.5,2],left:1,active:false,picked:{},pot:0,over:'',pay:0,hit:-1,reveal:[],refs:0,unl:0,max:5,per:1,more:true,rounds:0,wins:0,won:0,hist:[],friends:[],balance:ME.balance||0,link:ME.link||LINK},clean(r));
 let C={};try{C=JSON.parse(localStorage.getItem(CK)||'{}')}catch(e){}
-ME=fixME(C.ME||{});MS=fixMS(C.MS||{});WD=Object.assign({on:true,min:5,max:10,refNeed:0,withdrawn:0},C.WD||{});
-const save=()=>{try{localStorage.setItem(CK,JSON.stringify({ME,MS,WD}))}catch(e){}};
+ME=fixME(C.ME||{});MS=fixMS(C.MS||{});WD=Object.assign({on:true,min:5,max:10,refNeed:0,withdrawn:0},C.WD||{});UH=Object.assign(UH,C.UH||{});
+const save=()=>{try{localStorage.setItem(CK,JSON.stringify({ME,MS,WD,UH}))}catch(e){}};
 function unwrap(j){if(j&&typeof j==='object'&&!Array.isArray(j)){for(const k of Object.keys(j)){let v=j[k];if(typeof v==='string'&&v[0]==='{'){try{v=JSON.parse(v)}catch(e){}}if(v&&typeof v==='object'&&!Array.isArray(v)&&'ok' in v)return v}}return j}
 async function api(a,x={},n=0){try{const ac=new AbortController(),to=setTimeout(()=>ac.abort(),15000);const r=await fetch(A,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a,uid:U,t:T,...x}),signal:ac.signal});clearTimeout(to);const tx=await r.text();RAW=tx.slice(0,400);let j;try{j=JSON.parse(tx)}catch(e){return{ok:false,error:'Bad reply from bot'}}return unwrap(j)||{ok:false,error:'Empty reply'}}catch(e){if(n<1)return api(a,x,1);return{ok:false,error:'Network error. Check internet'}}}
 function toast(m,e){const d=document.createElement('div');d.className='toast'+(e?' e':'');d.innerHTML=I(e?'warn':'check')+'<span>'+esc(m)+'</span>';document.body.appendChild(d);hap(e?'heavy':'light');setTimeout(()=>{d.classList.add('out');setTimeout(()=>d.remove(),300)},2400)}
 function openL(u){if(tg&&/^https:\/\/t\.me/.test(u))tg.openTelegramLink(u);else if(tg)tg.openLink(u);else window.open(u,'_blank')}
-function shell(h,keep){const a=$('#app'),y=scrollY;a.innerHTML='<div class="pg">'+h+'</div>';if(keep)scrollTo(0,y)}
-function burst(x,y,n=20){const cl=['#2be08c','#ffc857','#7dffc0','#fff1b8','#ff7ab6'];for(let i=0;i<n;i++){const s=document.createElement('span'),a=Math.random()*6.28,d=50+Math.random()*90;s.className='cf';s.style.cssText=`left:${x}px;top:${y}px;background:${cl[i%5]};--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d+40}px;--r:${Math.random()*720}deg`;document.body.appendChild(s);setTimeout(()=>s.remove(),900)}}
+function shell(h,keep){const a=$('#app'),y=a.scrollTop;a.innerHTML='<div'+(keep?'':' class="pg"')+'>'+h+'</div>';a.scrollTop=keep?y:0}
+function burst(x,y,n=20){const cl=['#ff4fa3','#ffc857','#ff9fd0','#fff1b8','#ff7ab6'];for(let i=0;i<n;i++){const s=document.createElement('span'),a=Math.random()*6.28,d=50+Math.random()*90;s.className='cf';s.style.cssText=`left:${x}px;top:${y}px;background:${cl[i%5]};--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d+40}px;--r:${Math.random()*720}deg`;document.body.appendChild(s);setTimeout(()=>s.remove(),900)}}
 function floatTxt(x,y,t){const s=document.createElement('div');s.className='fl';s.style.cssText=`left:${x-22}px;top:${y-10}px`;s.textContent=t;document.body.appendChild(s);setTimeout(()=>s.remove(),1000)}
 function head(){return `<div class="top"><div class="av">${I('gem','f')}</div><div><b>${esc(ME.brand)}</b><small>${I('shield')} Hi, ${esc(U)}</small></div><div class="chip">${I('coin','f')}<span>${R(MS.balance)}</span></div></div>`}
-function nav(){const t=[['play','gem','Play'],['wd','wallet','Withdraw'],['inv','user','Invite'],['his','clock','History'],['me','me','Profile']];if(ME.admin)t.push(['adm','set','Admin']);return `<div class="nav">${t.map(x=>`<button class="${tab===x[0]?'on':''}" onclick="go('${x[0]}')">${I(x[1])}${x[2]}</button>`).join('')}</div>`}
+function nav(){const t=[['play','gem','Play'],['wd','wallet','Withdraw'],['inv','user','Invite'],['his','clock','History'],['me','me','Profile']];if(ME.admin)t.push(['adm','set','Admin']);return t.map(x=>`<button class="${tab===x[0]?'on':''}" onclick="go('${x[0]}')">${I(x[1])}${x[2]}</button>`).join('')}
 
 // ---------- channel gate ----------
 function gate(g){
-  GATE=g;const n=(g.channels||[]).length;
-  shell(`<div class="card mid">${I('lock','big')}<h3 style="justify-content:center;font-size:19px">Unlock ${esc(ME.brand)}</h3>
-  <div class="muted">Join these ${n} channel${n>1?'s':''}, then tap Verify to unlock.${g.steps>1?`<br>Step ${g.step}/${g.steps}`:''}</div></div>
-  <div class="card">${g.channels.map(c=>`<div class="li"><div class="bub">${I('send')}</div><div class="n"><b>${esc(c.title)}</b><small>${esc(c.name)}</small></div>${c.joined?`<span class="tag">${I('check')} Done</span>`:`<button class="btn s sm" onclick="openL('${esc(c.link)}')">Join ${I('ext')}</button>`}</div>`).join('')}</div>
-  <button class="btn" onclick="verify()">${I('shield')} Verify (${g.done}/${g.total})</button>`);
+  GATE=g;$('#nav').style.display='none';
+  const n=(g.channels||[]).length,pct=Math.round(g.done/Math.max(1,g.total)*100),nx=g.channels.findIndex(c=>!c.joined);
+  shell(`<div class="hero2"><div class="gift">${I('gift','big')}</div><h2>Unlock ${esc(ME.brand)}</h2><p>Join ${n} channel${n>1?'s':''} to start winning real rewards</p>
+  <div class="ben"><span>${I('gem')} ${R(MS.lo)}–${R(MS.hi)} per tile</span><span>${I('gift')} Free plays</span><span>${I('wallet')} UPI payouts</span></div></div>
+  <div class="card"><div class="sw"><b>Unlock progress</b><b style="color:var(--gold)">${g.done}/${g.total}</b></div><div class="bar"><i style="width:${pct}%"></i></div>
+  ${g.steps>1?`<div class="muted" style="margin-top:6px">Step ${g.step} of ${g.steps}</div>`:''}
+  ${g.channels.map((c,k)=>`<div class="li"><div class="avt">${esc((c.title||'C')[0]).toUpperCase()}</div><div class="n"><b>${esc(c.title)}</b><small>${esc(c.name)}</small></div>${c.joined?`<span class="tag">${I('check')} Joined</span>`:`<button class="btn ${k===nx?'y pl':'s'} sm" onclick="openL('${esc(c.link)}')">Join ${I('ext')}</button>`}</div>`).join('')}</div>
+  <button class="btn cta" onclick="verify()">${I('shield')} Verify &amp; Unlock</button><div class="muted" style="text-align:center;margin-top:8px">Tap Join, come back here and we check it automatically.</div>`);
 }
-async function verify(){const r=await api('gate',{key:'start',fresh:1});if(!r.ok)return toast(r.error,1);if(r.gate){toast('Join the remaining channels',1);gate(r.gate)}else{toast('Verified! Unlocked');GATE=null;sync()}}
+async function verify(silent){const r=await api('gate',{key:'start',fresh:1});if(!r.ok)return silent||toast(r.error,1);if(r.gate){if(!silent)toast('Join the remaining channels',1);gate(r.gate)}else{toast('Unlocked! Enjoy the game');burst(innerWidth/2,220,60);GATE=null;sync()}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&GATE)verify(true)});
 
 // ---------- play: real mines ----------
 function board(){
   const p=MS.picked||{},rv=MS.reveal||[],over=!!MS.over,mx=MS.hi*(MS.mult[MS.mult.length-1]||1);let h='';
   for(let i=0;i<25;i++){
-    if(p[i]!==undefined){const r=Math.min(1,p[i]/mx);h+=`<button class="tile on ${i===NEW?'nw':''}" style="--h:${Math.round(150-r*110)}">${I('gem','f')}${R(p[i])}</button>`}
+    if(p[i]!==undefined){const r=Math.min(1,p[i]/mx);h+=`<button class="tile on ${i===NEW?'nw':''}" style="--h:${Math.round(195-r*150)}">${I('gem','f')}${R(p[i])}</button>`}
     else if(rv.includes(i))h+=`<button class="tile mine ${MS.hit===i?'hit':''}">${I('bomb')}</button>`;
-    else h+=`<button class="tile" id="t${i}" ${over?'disabled':''} onclick="pick(${i})">${I('dia')}</button>`}
+    else h+=`<button class="tile" id="t${i}" ${over?'disabled':''} onclick="pick(${i})"><i class="q"></i></button>`}
   return h}
+function promo(){const l=ME.channel||((ME.social||[])[0]||{}).u;return l?`<div class="card promo"><div class="bub">${I('send')}</div><div class="n"><b>Join our channel</b><small>Daily gift codes, payout proofs &amp; updates</small></div><button class="btn y sm pl" onclick="openL('${esc(l)}')">Join</button></div>`:''}
 function play(){
   const n=Object.keys(MS.picked||{}).length,mu=MS.mult||[],pk=MS.picks;
   let pips='';for(let k=0;k<pk;k++)pips+=`<i class="pip ${k<n?'on':''}"></i>`;
@@ -140,7 +163,7 @@ function play(){
   if(MS.over)act+=MS.left>0?`<button class="btn cash" onclick="again()">${I('gem')} Play again · ${MS.left} left</button>`:`<button class="btn y cash" onclick="go('inv')">${I('gift')} Invite friends for more plays</button>`;
   else if(MS.active&&MS.pot>0)act=`<button class="btn y cash" id="cashb" onclick="cash()">${I('coin','f')} Cash out ${R(MS.pot)}</button>`;
   else act=`<div class="muted" style="text-align:center;margin-top:12px">${MS.left>0?'Tap any tile to start. Avoid the '+MS.mines+' hidden mines!':'No plays left. Invite friends to unlock more.'}</div>`;
-  return `${head()}<div class="row"><div class="st"><small>${I('bomb')}Mines</small><b>${MS.mines}</b></div><div class="st"><small>${I('shield')}Chances</small><div class="pips">${pips}</div></div><div class="st hl"><small>${I('coin')}Pot</small><b>${R(MS.pot)}</b></div></div>
+  return `${head()}${promo()}<div class="row"><div class="st"><small>${I('bomb')}Mines</small><b>${MS.mines}</b></div><div class="st"><small>${I('shield')}Chances</small><div class="pips">${pips}</div></div><div class="st hl"><small>${I('coin')}Pot</small><b>${R(MS.pot)}</b></div></div>
   <div class="card"><div class="sw"><div><b>Vault</b><span class="tag">${R(MS.lo)}–${R(MS.hi)} × multiplier</span></div><span class="tag o">${MS.left} play${MS.left==1?'':'s'}</span></div><div class="lad" style="margin-top:10px">${lad}</div>
   <div class="grid" id="grid">${board()}</div>${act}</div>
   <div class="muted" style="padding:2px 6px">Open up to ${pk} safe tiles. Every safe tile adds to your pot with a bigger multiplier. Cash out any time. Hit a mine and the pot is lost.</div>`;
@@ -164,13 +187,25 @@ async function cash(){
 
 // ---------- withdraw ----------
 function wd(){
-  return `${head()}<div class="card"><small class="muted">Available balance</small><div class="big2">${R(MS.balance)}</div>
+  const h=UH.list||[],st={pending:'Pending',paid:'Paid',rejected:'Rejected'};
+  return `${head()}<div class="card hero"><small class="muted">Available balance</small><div class="big2">${R(MS.balance)}</div>
   <div class="row"><div><small class="muted">Total won</small><br><b>${R(MS.won)}</b></div><div><small class="muted">Paid out</small><br><b>${R(WD.withdrawn)}</b></div></div></div>
-  ${WD.on?`<div class="card"><h3>${I('wallet')}Withdraw</h3><div class="muted">Min ${R(WD.min)} · Max ${R(WD.max)}${WD.refNeed?` · Needs ${WD.refNeed} invites`:''}</div><input id="amt" type="number" placeholder="Amount"><button class="btn" onclick="doWd()">${I('send')} Withdraw</button></div>`:`<div class="card"><h3>${I('pause')}Withdrawals paused</h3><div class="muted">Withdrawals are paused for now. Your balance is safe.</div></div>`}
+  ${WD.on?`<div class="card"><h3>${I('wallet')}Withdraw to UPI</h3><div class="muted">Min ${R(WD.min)} · Max ${R(WD.max)}${WD.refNeed?` · Needs ${WD.refNeed} invites`:''}</div>
+  <label class="muted">Your UPI ID</label><input id="upi" placeholder="yourname@okhdfcbank" value="${esc(UH.upi||'')}" autocapitalize="off" autocomplete="off" spellcheck="false">
+  <label class="muted">Amount</label><input id="amt" type="number" inputmode="decimal" placeholder="Amount">
+  <div class="row" style="margin:6px 0"><button class="btn s sm" onclick="$('#amt').value=${WD.min}">Min ${R(WD.min)}</button><button class="btn s sm" onclick="$('#amt').value=Math.min(${WD.max},${Math.floor(MS.balance||0)})">Max</button></div>
+  <button class="btn" onclick="doUpi()">${I('send')} Withdraw to UPI</button><div class="muted" style="margin-top:8px">Paid to your UPI by the admin. Check the status below.</div></div>`:`<div class="card"><h3>${I('pause')}Withdrawals paused</h3><div class="muted">Withdrawals are paused for now. Your balance is safe.</div></div>`}
+  <div class="card"><h3>${I('clock')}My withdraw requests</h3>${h.map(w=>`<div class="li"><div class="bub ${w.st==='rejected'?'r':''}">${I(w.st==='paid'?'check':w.st==='rejected'?'x':'clock')}</div><div class="n"><b>${R(w.a)}</b><small>${esc(w.upi)} · ${esc(w.d)}</small></div><span class="pill ${w.st}">${st[w.st]||w.st}</span></div>`).join('')||'<div class="muted">No requests yet</div>'}</div>
   <div class="card"><h3>${I('gift')}Gift code</h3><div class="row"><input id="gc" placeholder="ENTER CODE"><button class="btn s" style="flex:.5" onclick="redeem()">Apply</button></div></div>
-  <div class="card"><h3>${I('clock')}Recent withdrawals</h3>${(ME.recent||[]).map(w=>`<div class="li"><div class="bub">${I('check')}</div><div class="n"><b>${esc(w.n)}</b><small>${esc(w.t)}</small></div><div style="text-align:right"><b>${R(w.a)}</b><br><span class="tag">Paid</span></div></div>`).join('')||'<div class="muted">None yet</div>'}</div>`;
+  ${(ME.recent||[]).length?`<div class="card"><h3>${I('coin','f')}Recent payouts</h3>${ME.recent.map(w=>`<div class="li"><div class="bub">${I('check')}</div><div class="n"><b>${esc(w.n)}</b><small>${esc(w.t)}</small></div><b>${R(w.a)}</b></div>`).join('')}</div>`:''}`;
 }
-async function doWd(){const a=$('#amt').value;if(!a)return toast('Enter amount',1);const r=await api('wd_do',{amount:a});if(r.gate)return gate(r.gate);if(!r.ok)return toast(r.error,1);toast('Voucher: '+r.voucher.id);burst(innerWidth/2,200,30);MS.balance=r.balance;sync()}
+async function doUpi(){
+  const u=($('#upi').value||'').trim().toLowerCase(),a=$('#amt').value;
+  if(!/^[a-z0-9._-]{2,}@[a-z0-9.-]{2,}$/.test(u))return toast('Enter a valid UPI ID like name@bank',1);
+  if(!(+a>0))return toast('Enter amount',1);
+  const r=await api('upi_do',{amount:a,upi:u});if(r.gate)return gate(r.gate);if(!r.ok)return toast(r.error,1);
+  toast('Request sent! You will be paid on UPI');burst(innerWidth/2,200,30);MS.balance=r.balance;UH.upi=u;UH.list=[r.req,...(UH.list||[])];save();render(true)
+}
 async function redeem(){const r=await api('redeem',{code:$('#gc').value});if(r.gate)return gate(r.gate);if(!r.ok)return toast(r.error,1);toast('+'+R(r.amount));burst(innerWidth/2,200,30);MS.balance=r.balance;sync()}
 
 // ---------- invite ----------
@@ -204,13 +239,20 @@ function prof(){
 }
 
 // ---------- admin ----------
+function upiCard(u){
+  const p=(u&&u.pending)||[],rc=(u&&u.recent)||[];
+  return `<div class="card"><h3>${I('wallet')}UPI payouts (${p.length} pending)</h3>${p.map(r=>`<div class="li" style="flex-wrap:wrap"><div class="n"><b>${R(r.a)} · <span style="user-select:all">${esc(r.upi)}</span></b><small>User ${esc(r.u)} · ${esc(r.d)}</small></div>
+  <div style="display:flex;gap:6px;width:100%;margin-top:6px"><button class="btn y sm" onclick="payUpi('${esc(r.upi)}',${+r.a})">Open UPI app</button><button class="btn s sm" onclick="navigator.clipboard&&navigator.clipboard.writeText('${esc(r.upi)}');toast('UPI copied')">${I('copy')}</button><button class="btn sm" onclick="upiAct('adm_upi_paid','${esc(r.id)}')">Paid</button><button class="btn r sm" onclick="upiAct('adm_upi_reject','${esc(r.id)}')">Reject</button></div></div>`).join('')||'<div class="muted">No pending requests</div>'}
+  ${rc.length?`<h3 style="margin-top:12px">Recently handled</h3>`+rc.map(r=>`<div class="li"><div class="n"><b>${R(r.a)} · ${esc(r.upi)}</b><small>${esc(r.t||r.d)}</small></div><span class="pill ${r.st}">${r.st}</span></div>`).join(''):''}</div>`}
+function payUpi(u,a){window.open('upi://pay?pa='+encodeURIComponent(u)+'&pn=Payout&am='+a+'&cu=INR','_self')}
+async function upiAct(a,id){if(a==='adm_upi_reject'&&!confirm('Reject and refund this request?'))return;const r=await api(a,{id});if(!r.ok)return toast(r.error,1);toast(r.st==='paid'?'Marked Paid':'Rejected and refunded');loadAdm()}
 function adm(){
   if(!ADM)return `${head()}<div class="card mid muted">Loading admin…</div>`;
   const {s,g}=ADM,c=Object.assign({channels:[]},ADM.c);
   if(!s.ok||!g.ok||!c.ok)return `${head()}<div class="card mid">${I('warn','big')}<p>${esc(s.error||g.error||c.error||'Admin data failed')}</p></div>`;
   const f=(k,l,v,t='number')=>`<label class="muted">${l}</label><input id="${k}" type="${t}" value="${esc(v)}">`,w=s.wd||{},cf=g.cfg||{};
   return `${head()}<div class="row"><div class="st"><small>Users</small><b>${s.users||0}</b></div><div class="st"><small>Verified</small><b>${s.verified||0}</b></div><div class="st hl"><small>Paid out</small><b>${R(s.withdrawn)}</b></div></div>
-  <div class="card"><div class="sw"><div><b>Force join on bot /start</b><div class="muted">OFF = users go straight to the app. The app still shows its own channel page.</div></div><input type="checkbox" class="tg" ${g.startGate?'checked':''} onchange="sgSet(this.checked)"></div></div>
+  ${upiCard(ADM.u)}<div class="card"><div class="sw"><div><b>Force join on bot /start</b><div class="muted">OFF = users go straight to the app. The app still shows its own channel page.</div></div><input type="checkbox" class="tg" ${g.startGate?'checked':''} onchange="sgSet(this.checked)"></div></div>
   <div class="card"><h3>${I('send')}Channel force (${c.channels.length})</h3>${c.channels.map(x=>`<div class="li"><div class="n"><b>${esc(x.title)}</b><small>${esc(x.name)} · page ${x.page} · joined ${x.jc}</small></div><button class="btn s sm" onclick="ch('adm_ch_opt','${x.id}')">${x.opt?'Optional':'Required'}</button><button class="btn r sm" onclick="ch('adm_ch_del','${x.id}')">${I('x')}</button></div>`).join('')||'<div class="muted">No channels yet</div>'}
   <h3 style="margin-top:14px">Add channel</h3><input id="cr" placeholder="@username or -100… chat id"><input id="cp" type="number" value="1" placeholder="Page">
   <label class="muted"><input type="checkbox" id="co" style="width:auto"> Optional</label> &nbsp; <label class="muted"><input type="checkbox" id="cq" style="width:auto"> Join-request link</label>
@@ -219,7 +261,7 @@ function adm(){
   <div class="card"><h3>${I('wallet')}Wallet &amp; rewards</h3>${f('wmin','Minimum withdraw ₹',w.wmin??5)}${f('wmax','Maximum withdraw ₹',w.wmax??10)}${f('sb','Sign-up bonus ₹ (0 = off)',s.bonus||0)}${f('pr','Reward per invite (5 or 2-5)',s.perRef||0,'text')}<button class="btn" onclick="wset()" style="margin-top:6px">Save wallet settings</button></div>
   <div class="card"><h3>${I('shield')}Ban / unban user</h3><input id="bid" type="number" placeholder="Telegram user id"><div class="row"><button class="btn r" onclick="ban('adm_ban')">Ban</button><button class="btn s" onclick="ban('adm_unban')">Unban</button></div></div>`;
 }
-async function loadAdm(){const [s,g,c]=await Promise.all([api('adm_stats'),api('adm_mines_get'),api('adm_ch_list')]);ADM={s,g,c};if(tab==='adm')render(true)}
+async function loadAdm(){const [s,g,c,u]=await Promise.all([api('adm_stats'),api('adm_mines_get'),api('adm_ch_list'),api('adm_upi_list')]);ADM={s,g,c,u};if(tab==='adm')render(true)}
 async function sgSet(on){const r=await api('adm_start_gate',{on});toast(r.ok?('/start force join '+(r.on?'ON':'OFF')):r.error,!r.ok)}
 async function ch(a,id){const r=await api(a,{id});if(!r.ok)return toast(r.error,1);loadAdm()}
 async function chAdd(){const r=await api('adm_ch_add',{ref:$('#cr').value,page:$('#cp').value,opt:$('#co').checked,req:$('#cq').checked});if(!r.ok)return toast(r.error,1);toast('Added '+r.title);loadAdm()}
@@ -228,8 +270,8 @@ async function wset(){let r=await api('adm_wd_set',{wmin:$('#wmin').value,wmax:$
 async function ban(a){const r=await api(a,{id:$('#bid').value});toast(r.ok?'Done':r.error,!r.ok)}
 
 // ---------- render / sync ----------
-function render(keep){if(GATE)return gate(GATE);shell({play,wd,inv,his,me:prof,adm}[tab]()+nav(),keep)}
-function go(t){hap();tab=t;NEW=-1;render();if(t==='adm')loadAdm();if(t==='wd')api('wd_info').then(i=>{if(i.ok){WD=i;save();if(tab==='wd')render(true)}})}
+function render(keep){const n=$('#nav');if(GATE){return gate(GATE)}n.style.display='';n.innerHTML=nav();shell({play,wd,inv,his,me:prof,adm}[tab](),keep)}
+function go(t){hap();tab=t;NEW=-1;render();if(t==='adm')loadAdm();if(t==='wd'){api('wd_info').then(i=>{if(i.ok){WD=i;save();if(tab==='wd')render(true)}});api('upi_hist').then(i=>{if(i.ok){UH={list:i.list||[],upi:i.upi||UH.upi};save();if(tab==='wd')render(true)}})}}
 async function sync(manual){
   const [m,s]=await Promise.all([api('me'),api('mines_state')]);
   if(!m.ok&&!s.ok){if(manual||!ME.bot)toast(m.error||s.error,1);return}
