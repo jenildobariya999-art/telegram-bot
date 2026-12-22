@@ -125,6 +125,7 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;color:var(--m);text
 .bdg{margin:10px 0 0}.bg{border-radius:14px;padding:10px 4px;text-align:center;background:linear-gradient(180deg,#2e2418,#1d1710);border:1px solid #ffb02044}
 .bg .bi{width:38px;height:38px;border-radius:50%;margin:0 auto 5px;display:grid;place-items:center;background:linear-gradient(135deg,#ffd166,#e8890c);color:#2a1600}.bg b{display:block;font-size:11.5px}.bg small{color:var(--m);font-size:10.5px}
 .bg.lk{border-color:var(--bd);background:#ffffff08}.bg.lk .bi{background:#ffffff14;color:var(--m)}.bg.lk b{color:var(--m)}
+.sk{height:64px;border-radius:16px;margin:10px 0;background:linear-gradient(90deg,#ffffff0a 25%,#ffffff1c 50%,#ffffff0a 75%);background-size:200% 100%;animation:skl 1.2s infinite}@keyframes skl{to{background-position:-200% 0}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
 <symbol id="i-gem" viewBox="0 0 24 24"><path d="M4 14l2.5-5.5L12 5l6 2.5 2.5 5.5-3 5.5L11 20 5.5 17.5z"/><path d="M9 10l3.2 2.3L16 10M12.2 12.3 11 17"/></symbol>
@@ -165,14 +166,16 @@ const hap=t=>{try{Telegram.WebApp.HapticFeedback.impactOccurred(t||'light')}catc
 const BU=Q.get('bu')||'',LINK='https://t.me/'+BU+'?start='+U,CK='km5_'+U;
 const clean=o=>{const r={};for(const k in o)if(o[k]!==undefined&&o[k]!==null)r[k]=o[k];return r};
 const TU=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user)||{};
-const NAME=[TU.first_name,TU.last_name].filter(Boolean).join(' ')||('Miner '+U);
-function avatar(sz){const ini=esc((TU.first_name||'M')[0]).toUpperCase();const img=TU.photo_url?`<img src="${esc(TU.photo_url)}" referrerpolicy="no-referrer" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">`:'';return `<div class="avw" style="width:${sz}px;height:${sz}px">${img}<span class="avf" style="${TU.photo_url?'display:none;':''}font-size:${Math.round(sz*.42)}px">${ini}</span></div>`}
-let ME={},MS={},WD={},UH={list:[],upi:''},ADM=null,GATE=null,tab='play',busy=false,NEW=-1,RAW='';
-const fixME=r=>Object.assign({brand:Q.get('bn')||BU||'Kick Mine',bot:BU,balance:+Q.get('b')||0,invites:+Q.get('i')||0,earned:+Q.get('e')||0,since:Q.get('s')||'',link:LINK,channel:Q.get('ch')||'',recent:[],activity:[],social:[],withdrawn:0,admin:Q.get('ad')==='1'},clean(r));
+const photoU=()=>TU.photo_url||(PF&&PF.photo)||'';
+const nameNow=()=>{const t=[TU.first_name,TU.last_name].filter(Boolean).join(' '),b=(PF&&PF.name)||'';return b.length>t.length?b:(t||('Miner '+U))};
+const unameNow=()=>TU.username||(PF&&PF.username)||'';
+function avatar(sz){const ph=photoU(),ini=esc((nameNow()[0]||'M')).toUpperCase();const img=ph?`<img src="${esc(ph)}" referrerpolicy="no-referrer" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">`:'';return `<div class="avw" style="width:${sz}px;height:${sz}px">${img}<span class="avf" style="${ph?'display:none;':''}font-size:${Math.round(sz*.42)}px">${ini}</span></div>`}
+let ME={},MS={},WD={},PF={},UNL=false,GC=null,KNOWN=false,UH={list:[],upi:''},ADM=null,GATE=null,tab='play',busy=false,NEW=-1,RAW='';
+const fixME=r=>{const o=Object.assign({brand:Q.get('bn')||BU||'Kick Mine',bot:BU,balance:+Q.get('b')||0,invites:+Q.get('i')||0,earned:+Q.get('e')||0,since:Q.get('s')||'',link:LINK,channel:Q.get('ch')||'',recent:[],activity:[],social:[],withdrawn:0,admin:Q.get('ad')==='1'},clean(r));if(o.bname&&(!o.brand||o.brand===o.bot||o.brand===BU))o.brand=o.bname;return o};
 const fixMS=r=>Object.assign({ok:true,lo:10,hi:50,picks:3,mines:5,mult:[1,1.5,2],left:1,active:false,picked:{},pot:0,over:'',pay:0,hit:-1,reveal:[],refs:0,unl:0,max:5,per:1,more:true,rounds:0,wins:0,won:0,hist:[],friends:[],balance:ME.balance||0,link:ME.link||LINK},clean(r));
 let C={};try{C=JSON.parse(localStorage.getItem(CK)||'{}')}catch(e){}
-ME=fixME(C.ME||{});MS=fixMS(C.MS||{});WD=Object.assign({on:true,min:5,max:10,refNeed:0,withdrawn:0},C.WD||{});UH=Object.assign(UH,C.UH||{});
-const save=()=>{try{localStorage.setItem(CK,JSON.stringify({ME,MS,WD,UH}))}catch(e){}};
+ME=fixME(C.ME||{});MS=fixMS(C.MS||{});UNL=!!C.UNL;PF=C.PF||{};GC=C.G||null;WD=Object.assign({on:true,min:5,max:10,refNeed:0,withdrawn:0},C.WD||{});UH=Object.assign(UH,C.UH||{});
+const save=()=>{try{localStorage.setItem(CK,JSON.stringify({ME,MS,WD,UH,UNL,PF,G:GC}))}catch(e){}};
 function unwrap(j){if(j&&typeof j==='object'&&!Array.isArray(j)){for(const k of Object.keys(j)){let v=j[k];if(typeof v==='string'&&v[0]==='{'){try{v=JSON.parse(v)}catch(e){}}if(v&&typeof v==='object'&&!Array.isArray(v)&&'ok' in v)return v}}return j}
 async function api(a,x={},n=0){try{const ac=new AbortController(),to=setTimeout(()=>ac.abort(),15000);const r=await fetch(A,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a,uid:U,t:T,...x}),signal:ac.signal});clearTimeout(to);const tx=await r.text();RAW=tx.slice(0,400);let j;try{j=JSON.parse(tx)}catch(e){return{ok:false,error:'Bad reply from bot'}}return unwrap(j)||{ok:false,error:'Empty reply'}}catch(e){if(n<1)return api(a,x,1);return{ok:false,error:'Network error. Check internet'}}}
 function toast(m,e){const d=document.createElement('div');d.className='toast'+(e?' e':'');d.innerHTML=I(e?'warn':'check')+'<span>'+esc(m)+'</span>';document.body.appendChild(d);hap(e?'heavy':'light');setTimeout(()=>{d.classList.add('out');setTimeout(()=>d.remove(),300)},2400)}
@@ -186,21 +189,22 @@ function tick(el,a,b){if(!el||a===b)return;const t0=performance.now();(function 
 function floatTxt(x,y,t){const s=document.createElement('div');s.className='fl';s.style.cssText=`left:${x-22}px;top:${y-10}px`;s.textContent=t;document.body.appendChild(s);setTimeout(()=>s.remove(),1000)}
 const RANKS=[[0,'Rookie Miner'],[3,'Miner'],[10,'Prospector'],[25,'Gold Digger'],[50,'Mine Boss']];
 function rank(){const w=MS.wins||0;let k=0;for(let i=0;i<RANKS.length;i++)if(w>=RANKS[i][0])k=i;const nx=RANKS[k+1];return{n:RANKS[k][1],lv:k+1,nx:nx?nx[0]-w:0,pct:nx?Math.round((w-RANKS[k][0])/(nx[0]-RANKS[k][0])*100):100}}
-function head(){return `<div class="top"><div class="av">${TU.photo_url?avatar(42):I('pick')}</div><div><b>${esc(ME.brand)}</b><small>Hi, ${esc(TU.first_name||U)}</small><span class="rank">${I('star','f')} Lv.${rank().lv} ${rank().n}</span></div><div class="chip">${I('coin','f')}<span id="balv">${R(MS.balance)}</span></div></div>`}
+function head(){return `<div class="top"><div class="av">${photoU()?avatar(42):I('pick')}</div><div><b>${esc(ME.brand)}</b><small>Hi, ${esc(TU.first_name||((PF&&PF.name)||'').split(' ')[0]||U)}</small><span class="rank">${I('star','f')} Lv.${rank().lv} ${rank().n}</span></div><div class="chip">${I('coin','f')}<span id="balv">${R(MS.balance)}</span></div></div>`}
 function nav(){const t=[['play','pick','Play'],['wd','wallet','Withdraw'],['inv','user','Invite'],['his','clock','History'],['me','me','Profile']];if(ME.admin)t.push(['adm','set','Admin']);return t.map(x=>`<button class="${tab===x[0]?'on':''}" onclick="go('${x[0]}')">${I(x[1])}${x[2]}</button>`).join('')}
 
 // ---------- channel gate ----------
+function gateLoad(){gate({channels:[],done:0,total:0,step:1,steps:1,loading:true})}
 function gate(g){
   GATE=g;$('#nav').style.display='none';
   const n=(g.channels||[]).length,pct=Math.round(g.done/Math.max(1,g.total)*100),nx=g.channels.findIndex(c=>!c.joined);
-  shell(`<div class="hero2"><div class="gift">${I('gift','big')}</div><h2>Unlock ${esc(ME.brand)}</h2><p>Join ${n} channel${n>1?'s':''} to start winning real rewards</p>
+  shell(`<div class="hero2"><div class="gift">${I('gift','big')}</div><h2>Unlock ${esc(ME.brand)}</h2><p>${g.loading?'Checking your channels…':`Join ${n} channel${n>1?'s':''} to start winning real rewards`}</p>
   <div class="ben"><span>${I('gem')} ${R(MS.lo)}–${R(MS.hi)} per tile</span><span>${I('gift')} Free plays</span><span>${I('wallet')} UPI payouts</span></div></div>
   <div class="card"><div class="sw"><b>Unlock progress</b><b style="color:var(--gold)">${g.done}/${g.total}</b></div><div class="bar"><i style="width:${pct}%"></i></div>
   ${g.steps>1?`<div class="muted" style="margin-top:6px">Step ${g.step} of ${g.steps}</div>`:''}
-  ${g.channels.map((c,k)=>`<div class="li"><div class="avt">${esc((c.title||'C')[0]).toUpperCase()}</div><div class="n"><b>${esc(c.title)}</b><small>${esc(c.name)}</small></div>${c.joined?`<span class="tag">${I('check')} Joined</span>`:`<button class="btn ${k===nx?'y pl':'s'} sm" onclick="openL('${esc(c.link)}')">Join ${I('ext')}</button>`}</div>`).join('')}</div>
+  ${g.loading?'<div class="sk"></div><div class="sk"></div><div class="sk"></div>':g.channels.map((c,k)=>`<div class="li"><div class="avt">${esc((c.title||'C')[0]).toUpperCase()}</div><div class="n"><b>${esc(c.title)}</b><small>${esc(c.name)}</small></div>${c.joined?`<span class="tag">${I('check')} Joined</span>`:`<button class="btn ${k===nx?'y pl':'s'} sm" onclick="openL('${esc(c.link)}')">Join ${I('ext')}</button>`}</div>`).join('')}</div>
   <button class="btn cta" onclick="verify()">${I('shield')} Verify &amp; Unlock</button><div class="muted" style="text-align:center;margin-top:8px">Tap Join, come back here and we check it automatically.</div>`);
 }
-async function verify(silent){const r=await api('gate',{key:'start',fresh:1});if(!r.ok)return silent||toast(r.error,1);if(r.gate){if(!silent)toast('Join the remaining channels',1);gate(r.gate)}else{toast('Unlocked! Enjoy the game');burst(innerWidth/2,220,60);GATE=null;sync()}}
+async function verify(silent){const r=await api('gate',{key:'start',fresh:1});if(!r.ok)return silent||toast(r.error,1);if(r.gate){if(!silent)toast('Join the remaining channels',1);gate(r.gate)}else{toast('Unlocked! Enjoy the game');burst(innerWidth/2,220,60);GATE=null;UNL=true;GC=null;render();sync()}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&GATE)verify(true)});
 
 // ---------- play: real mines ----------
@@ -297,7 +301,7 @@ function prof(){
   const rk=rank(),r=MS.rounds||0,w=MS.wins||0,wr=r?Math.round(w/r*100):0,best=Math.max(0,...(MS.hist||[]).map(h=>+h.a||0)),bd=badges(),got=bd.filter(x=>x[2]).length;
   const soc=(ME.social||[]).map(x=>`<button class="btn s sm" style="margin:3px 4px 0 0" onclick="openL('${esc(x.u)}')">${esc(x.n)} ${I('ext')}</button>`).join('');
   return `<div class="card pro"><div class="pav">${avatar(92)}<span class="lvb">Lv.${rk.lv}</span></div>
-  <h2>${esc(NAME)}</h2><div class="muted">${TU.username?'@'+esc(TU.username)+' · ':''}ID <span style="user-select:all">${esc(U)}</span> <a class="cp" onclick="copyTxt('${esc(U)}','ID copied')">${I('copy')}</a></div>
+  <h2>${esc(nameNow())}</h2><div class="muted">${unameNow()?'@'+esc(unameNow())+' · ':''}ID <span style="user-select:all">${esc(U)}</span> <a class="cp" onclick="copyTxt('${esc(U)}','ID copied')">${I('copy')}</a></div>
   <div class="rk">${I('star','f')} ${rk.n}</div><div class="sbar" style="margin:8px 8px 0"><i style="width:${rk.pct}%"></i></div>
   <div class="muted" style="margin-top:5px">${rk.nx?rk.nx+' more win'+(rk.nx>1?'s':'')+' to level up':'Max rank reached'}</div></div>
   <div class="row"><div class="st hl"><small>${I('coin')}Balance</small><b>${R(MS.balance)}</b></div><div class="st"><small>${I('gem')}Total won</small><b>${R(MS.won)}</b></div></div>
@@ -334,32 +338,36 @@ function adm(){
   <div class="card"><h3>${I('send')}Channels (${c.channels.length})</h3>${c.channels.map(x=>`<div class="li"><div class="n"><b>${esc(x.title)}</b><small>${esc(x.name)} · joined ${x.jc}</small></div><button class="btn s sm" onclick="ch('adm_ch_opt','${x.id}')">${x.opt?'Optional':'Required'}</button><button class="btn r sm" onclick="ch('adm_ch_del','${x.id}')">${I('x')}</button></div>`).join('')||'<div class="muted">No channels yet</div>'}
   <h3 style="margin-top:14px">Add channel</h3><input id="cr" placeholder="@username or -100… chat id"><input id="cp" type="number" value="1" placeholder="Page"><label class="muted"><input type="checkbox" id="co" style="width:auto"> Optional</label> &nbsp; <label class="muted"><input type="checkbox" id="cq" style="width:auto"> Join-request link</label>
   <div class="muted" style="margin:6px 0">The bot must be admin in the channel.</div><button class="btn" onclick="chAdd()">Add channel</button></div>`;
-  else if(AT==='gm')b=`<div class="card"><h3>${I('bomb')}Mines game</h3>${sp('MinesCount','Mines on the board',cf.MinesCount??5,1,20)}${sp('MinesPicks','Chances per round',cf.MinesPicks??3,1,10)}${sp('MinesFree','Free plays per user',cf.MinesFree??1,0,100)}${sp('MinesPerInvite','Plays per invited friend',cf.MinesPerInvite??1,0,100)}${sp('MinesMaxBonus','Max bonus plays',cf.MinesMaxBonus??5,0,1000)}
+  else if(AT==='gm')b=`<div class="card"><h3>${I('bomb')}Mines game</h3>${sp('MinesCount','Mines on the board',cf.MinesCount??5,1,20)}${sp('MinesPicks','Chances per round',cf.MinesPicks??3,1,10)}${sp('MinesFree','Free plays per user',cf.MinesFree??1,0,100)}${sp('MinesPerInvite','Plays per invited friend',cf.MinesPerInvite??1,0,100)}${sp('MinesMaxBonus','Max bonus plays',cf.MinesMaxBonus??5,0,1000)}${sp('MinesNotify','Win/loss chat alerts (1 = on, 0 = off)',cf.MinesNotify??1,0,1)}
   <div class="row" style="margin-top:8px"><div>${f('MinesMin','Safe tile min ₹',cf.MinesMin??10)}</div><div>${f('MinesMax','Safe tile max ₹',cf.MinesMax??50)}</div></div>
   <div class="prev" id="prev"></div><button class="btn" onclick="mset()">Save game settings</button></div>`;
   else b=`<div class="card"><h3>${I('wallet')}Wallet</h3><div class="row"><div>${f('wmin','Min withdraw ₹',w.wmin??5)}</div><div>${f('wmax','Max withdraw ₹',w.wmax??10)}</div></div>${f('pr','Reward per invite ₹ (5 or 2-5)',s.perRef||0,'text')}<button class="btn" onclick="wset()" style="margin-top:8px">Save wallet settings</button></div>`;
   return `${head()}<div class="row"><div class="st"><small>Users</small><b>${s.users||0}</b></div><div class="st"><small>Verified</small><b>${s.verified||0}</b></div><div class="st ${pc?'hl':''}"><small>Pending</small><b>${pc}</b></div><div class="st"><small>Paid out</small><b>${R(s.withdrawn)}</b></div></div>
   <div class="sub">${T.map(x=>`<button class="${AT===x[0]?'on':''}" onclick="atab('${x[0]}')">${I(x[1])}${x[2]}${x[3]?`<i>${x[3]}</i>`:''}</button>`).join('')}</div>${b}`;
 }
+function loadPF(){api('profile').then(p=>{if(p.ok){PF={name:p.name,username:p.username,photo:p.photo};save();if(tab==='me'||tab==='play')render(true)}})}
 async function loadAdm(){const [s,g,c,u]=await Promise.all([api('adm_stats'),api('adm_mines_get'),api('adm_ch_list'),api('adm_upi_list')]);ADM={s,g,c,u};if(tab==='adm')render(true)}
 async function sgSet(on){const r=await api('adm_start_gate',{on});toast(r.ok?('/start force join '+(r.on?'ON':'OFF')):r.error,!r.ok)}
 async function ch(a,id){const r=await api(a,{id});if(!r.ok)return toast(r.error,1);loadAdm()}
 async function chAdd(){const r=await api('adm_ch_add',{ref:$('#cr').value,page:$('#cp').value,opt:$('#co').checked,req:$('#cq').checked});if(!r.ok)return toast(r.error,1);toast('Added '+r.title);loadAdm()}
-async function mset(){const x={};['MinesCount','MinesPicks','MinesMin','MinesMax','MinesFree','MinesPerInvite','MinesMaxBonus'].forEach(k=>x[k]=$('#'+k).value);const r=await api('adm_mines_set',x);toast(r.ok?'Saved':r.error,!r.ok);if(r.ok)sync()}
+async function mset(){const x={};['MinesCount','MinesPicks','MinesMin','MinesMax','MinesFree','MinesPerInvite','MinesMaxBonus','MinesNotify'].forEach(k=>x[k]=$('#'+k).value);const r=await api('adm_mines_set',x);toast(r.ok?'Saved':r.error,!r.ok);if(r.ok)sync()}
 async function wset(){let r=await api('adm_wd_set',{wmin:$('#wmin').value,wmax:$('#wmax').value});if(!r.ok)return toast(r.error,1);r=await api('adm_set',{f:'PerRefer',v:$('#pr').value});toast(r.ok?'Saved':r.error,!r.ok);if(r.ok)loadAdm()}
 async function ban(a){const r=await api(a,{id:$('#bid').value});toast(r.ok?'Done':r.error,!r.ok)}
 
 // ---------- render / sync ----------
 function render(keep){const n=$('#nav');if(GATE){return gate(GATE)}n.style.display='';n.innerHTML=nav();shell({play,wd,inv,his,me:prof,adm}[tab](),keep);if(tab==='adm')setTimeout(prev,0)}
-function go(t){hap();tab=t;NEW=-1;render();if(t==='adm')loadAdm();if(t==='wd'){api('wd_info').then(i=>{if(i.ok){WD=i;save();if(tab==='wd')render(true)}});api('upi_hist').then(i=>{if(i.ok){UH={list:i.list||[],upi:i.upi||UH.upi};save();if(tab==='wd')render(true)}})}}
+function go(t){hap();tab=t;NEW=-1;render();if(t==='me')loadPF();if(t==='adm')loadAdm();if(t==='wd'){api('wd_info').then(i=>{if(i.ok){WD=i;save();if(tab==='wd')render(true)}});api('upi_hist').then(i=>{if(i.ok){UH={list:i.list||[],upi:i.upi||UH.upi};save();if(tab==='wd')render(true)}})}}
 async function sync(manual){
   const [m,s]=await Promise.all([api('me'),api('mines_state')]);
   if(!m.ok&&!s.ok){if(manual||!ME.bot)toast(m.error||s.error,1);return}
-  if(m.ok){if(m.banned)return shell(`<div class="mid">${I('lock','big')}<p>Your account is banned.</p></div>`);ME=fixME(m);if(m.gate){gate(m.gate);return}GATE=null}
+  if(m.ok){if(m.banned)return shell(`<div class="mid">${I('lock','big')}<p>Your account is banned.</p></div>`);ME=fixME(m);KNOWN=true;if(m.gate){UNL=false;GC=m.gate;save();gate(m.gate);return}GATE=null;UNL=true;GC=null}
   if(s.ok&&!busy)MS=fixMS(s);
   save();if(!busy)render(true);
   if(m.ok&&m.welcome){toast('Sign-up bonus '+R(m.welcome)+' added!');burst(innerWidth/2,160,40)}
 }
 if(!A||!U)shell(`<div class="mid">${I('warn','big')}<p>Open this page from the bot's Open App button.</p></div>`);
-else{render();sync()}
+else{
+  if(UNL)render();else if(GC)gate(GC);else gateLoad();
+  if(!UNL)api('chlist').then(g=>{if(!g.ok||KNOWN)return;if(g.bname&&!ME.bname){ME.bname=g.bname;ME=fixME(ME)}if(g.gate&&g.maybe){GC=g.gate;save();gate(g.gate)}else{GATE=null;UNL=true;render()}});
+  sync();loadPF()}
 </script></body></html>
