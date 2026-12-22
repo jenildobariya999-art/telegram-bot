@@ -90,6 +90,29 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;color:var(--m);text
 .rank{display:flex;align-items:center;gap:6px;color:var(--a);font-size:11px;font-weight:800}
 .safe{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:12px;color:var(--m)}.safe b{color:var(--a)}
 .sbar{height:6px;border-radius:4px;background:#ffffff14;overflow:hidden;margin-top:4px}.sbar i{display:block;height:100%;background:linear-gradient(90deg,#e5391c,var(--a));transition:width .4s}
+.ico{width:64%;height:64%;display:block;filter:drop-shadow(0 3px 4px #000a)}
+.tile.on .ico{width:62%;height:62%;animation:bob 2.2s ease-in-out infinite}
+.tile.on:after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 35%,#ffffff55 50%,transparent 65%);transform:translateX(-120%)}
+.tile.nw:after{animation:shn .8s .1s ease-out}@keyframes shn{to{transform:translateX(120%)}}
+.tile.on b{position:relative;z-index:1}
+.tile.mine{opacity:1;animation:mrev .45s both;animation-delay:var(--d,0ms);background:radial-gradient(circle at 50% 40%,#4a2a22,#241410);border-color:#7a3a2a}
+@keyframes mrev{from{opacity:0;transform:scale(.3) rotate(-25deg)}60%{transform:scale(1.18)}}
+.tile.mine .ico{width:68%;height:68%}
+.tile.hit{background:radial-gradient(circle,#ff8a3d,#e5391c 60%,#5a0f06);border-color:#ffb020;box-shadow:0 0 28px #ff5a36;z-index:2}
+.tile.hit .bm{position:absolute;inset:-14%;width:128%;height:128%;animation:bm .7s ease-out both;filter:none}
+.tile.hit .bb{position:relative;z-index:1;animation:shake .5s}@keyframes bm{from{transform:scale(.2) rotate(-40deg);opacity:0}50%{opacity:1}}@keyframes shake{30%{transform:translateX(-4px) rotate(-8deg)}60%{transform:translateX(4px) rotate(8deg)}}
+.ring{position:fixed;width:20px;height:20px;margin:-10px;border-radius:50%;border:3px solid #ff8a3d;z-index:41;pointer-events:none;animation:rg .65s ease-out forwards}@keyframes rg{to{transform:scale(14);opacity:0}}
+.coin{position:fixed;top:-30px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,#ffb020 55%,#b86a00);border:2px solid #ffd166;z-index:45;pointer-events:none;animation:rain 1.3s ease-in forwards}@keyframes rain{to{transform:translateY(110vh) rotateY(720deg) scale(var(--s,1))}}
+.lad .x{animation:cp 1.4s infinite}.lad .d{animation:pop .35s}@keyframes pop{50%{transform:scale(1.2)}}
+.card{background:linear-gradient(180deg,#241d15,#17130e);box-shadow:inset 0 1px 0 #ffffff14,0 6px 20px #0006}
+.st{background:linear-gradient(180deg,#241d15,#17130e);box-shadow:inset 0 1px 0 #ffffff14}
+.top{background:linear-gradient(135deg,#4a3410,#2a1d0a 60%,#3a1a0e);border-color:#ffb02044;box-shadow:0 8px 24px #0007,inset 0 1px 0 #ffffff1a}
+.big2,.hero2 h2{background:linear-gradient(180deg,#fff1b8,#ffb020 60%,#e8890c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{display:flex;gap:6px;overflow-x:auto;margin:10px 0}.sub button{flex:1;min-width:max-content;border:1px solid var(--bd);background:#ffffff0d;color:var(--m);border-radius:12px;padding:9px 10px;font-weight:800;font-size:12px;display:flex;gap:5px;align-items:center;justify-content:center}
+.sub button.on{background:linear-gradient(180deg,#ffd166,#e8890c);color:#2a1600;border-color:transparent}.sub i{font-style:normal;background:#e5391c;color:#fff;border-radius:9px;padding:0 6px;font-size:10px}
+.stp{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-top:1px solid var(--bd)}.stp:first-of-type{border-top:0}.stp div{display:flex;align-items:center;gap:6px}
+.stp button{width:36px;height:36px;border-radius:11px;border:1px solid var(--bd);background:#ffffff12;color:var(--t);font-size:19px;font-weight:800}.stp input{width:58px;text-align:center;margin:0;padding:8px 4px}
+.prev{background:#0008;border:1px dashed #ffb02066;border-radius:14px;padding:11px;margin:10px 0;font-size:12.5px;line-height:1.7}.prev b{color:var(--a)}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
 <symbol id="i-gem" viewBox="0 0 24 24"><path d="M4 14l2.5-5.5L12 5l6 2.5 2.5 5.5-3 5.5L11 20 5.5 17.5z"/><path d="M9 10l3.2 2.3L16 10M12.2 12.3 11 17"/></symbol>
@@ -112,6 +135,12 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;color:var(--m);text
 <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
 <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3 2 20h20zM12 10v5M12 18h.01"/></symbol>
 <symbol id="i-pause" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/></symbol>
+<radialGradient id="gB" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#7a7a86"/><stop offset=".55" stop-color="#2a2a31"/><stop offset="1" stop-color="#09090c"/></radialGradient>
+<linearGradient id="gN" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4b0"/><stop offset=".45" stop-color="#ffc233"/><stop offset="1" stop-color="#b86a00"/></linearGradient>
+<radialGradient id="gE"><stop offset="0" stop-color="#fff6c0"/><stop offset=".5" stop-color="#ffb020"/><stop offset="1" stop-color="#e5391c"/></radialGradient>
+<symbol id="c-bomb" viewBox="0 0 32 32"><path d="M20 9c2-4 6-4 8-1" stroke="#c9924f" stroke-width="2.4" fill="none" stroke-linecap="round"/><rect x="14" y="5.5" width="8" height="5.5" rx="1.6" fill="#7a7a85" transform="rotate(35 18 8)"/><circle cx="14" cy="19.5" r="10.5" fill="url(#gB)"/><ellipse cx="10" cy="14.5" rx="3.6" ry="2.1" fill="#fff" opacity=".4" transform="rotate(-38 10 14.5)"/><circle cx="29" cy="6.5" r="3.2" fill="#ff8a3d" opacity=".45"><animate attributeName="r" values="2.4;4;2.4" dur=".5s" repeatCount="indefinite"/></circle><path d="M29 2.5l1 3 3 1-3 1-1 3-1-3-3-1 3-1z" fill="#ffe27a"><animate attributeName="opacity" values="1;.35;1" dur=".45s" repeatCount="indefinite"/></path></symbol>
+<symbol id="c-nug" viewBox="0 0 32 32"><path d="M4.5 19.5l3-8.5 7.5-5 9.5 3.2 4 8.5-4 9.3-9.5 4-8.5-4.2z" fill="url(#gN)" stroke="#8a4b00" stroke-width="1.3" stroke-linejoin="round"/><path d="M8 11.5l7 4 9.5-3.2M15 15.5l-2 11M15 15.5l9.5 7" stroke="#fff3b0" stroke-width="1" opacity=".55" fill="none"/><path d="M10.5 10.5l3.5-2.3" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".85"/><path d="M26 3.5v5M23.5 6h5" stroke="#fff" stroke-width="1.7" stroke-linecap="round"><animate attributeName="opacity" values="0;1;0" dur="1.5s" repeatCount="indefinite"/></path></symbol>
+<symbol id="c-boom" viewBox="0 0 32 32"><path d="M16 0l3.4 8.2 8.4-4-4 8.4 8.2 3.4-8.2 3.4 4 8.4-8.4-4L16 32l-3.4-8.2-8.4 4 4-8.4L0 16l8.2-3.4-4-8.4 8.4 4z" fill="url(#gE)"/><circle cx="16" cy="16" r="6.5" fill="#fff6c0"/></symbol>
 </defs></svg>
 <div id="app"></div><div id="nav" class="nav"></div>
 <script>
@@ -134,11 +163,15 @@ async function api(a,x={},n=0){try{const ac=new AbortController(),to=setTimeout(
 function toast(m,e){const d=document.createElement('div');d.className='toast'+(e?' e':'');d.innerHTML=I(e?'warn':'check')+'<span>'+esc(m)+'</span>';document.body.appendChild(d);hap(e?'heavy':'light');setTimeout(()=>{d.classList.add('out');setTimeout(()=>d.remove(),300)},2400)}
 function openL(u){if(tg&&/^https:\/\/t\.me/.test(u))tg.openTelegramLink(u);else if(tg)tg.openLink(u);else window.open(u,'_blank')}
 function shell(h,keep){const a=$('#app'),y=a.scrollTop;a.innerHTML='<div'+(keep?'':' class="pg"')+'>'+h+'</div>';a.scrollTop=keep?y:0}
-function burst(x,y,n=20){const cl=['#ffb020','#ffc857','#ffe08a','#fff1b8','#ff8a3d'];for(let i=0;i<n;i++){const s=document.createElement('span'),a=Math.random()*6.28,d=50+Math.random()*90;s.className='cf';s.style.cssText=`left:${x}px;top:${y}px;background:${cl[i%5]};--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d+40}px;--r:${Math.random()*720}deg`;document.body.appendChild(s);setTimeout(()=>s.remove(),900)}}
+const FIRE=['#ff5a36','#ff8a3d','#ffd166','#fff1b8'];
+function burst(x,y,n=20,pal){const cl=pal||['#ffb020','#ffd166','#fff1b8','#ff8a3d','#e8890c'];for(let i=0;i<n;i++){const s=document.createElement('span'),a=Math.random()*6.28,d=50+Math.random()*90;s.className='cf';s.style.cssText=`left:${x}px;top:${y}px;background:${cl[i%5]};--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d+40}px;--r:${Math.random()*720}deg`;document.body.appendChild(s);setTimeout(()=>s.remove(),900)}}
+function shock(x,y){const r=document.createElement('div');r.className='ring';r.style.cssText=`left:${x}px;top:${y}px`;document.body.appendChild(r);setTimeout(()=>r.remove(),700)}
+function coinRain(){for(let i=0;i<26;i++){const c=document.createElement('i');c.className='coin';c.style.cssText=`left:${Math.random()*100}vw;animation-delay:${Math.random()*.5}s;--s:${.7+Math.random()*.8}`;document.body.appendChild(c);setTimeout(()=>c.remove(),1900)}}
+function tick(el,a,b){if(!el||a===b)return;const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/650);el.textContent=R(a+(b-a)*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)})(t0)}
 function floatTxt(x,y,t){const s=document.createElement('div');s.className='fl';s.style.cssText=`left:${x-22}px;top:${y-10}px`;s.textContent=t;document.body.appendChild(s);setTimeout(()=>s.remove(),1000)}
 const RANKS=[[0,'Rookie Miner'],[3,'Miner'],[10,'Prospector'],[25,'Gold Digger'],[50,'Mine Boss']];
 function rank(){const w=MS.wins||0;let k=0;for(let i=0;i<RANKS.length;i++)if(w>=RANKS[i][0])k=i;const nx=RANKS[k+1];return{n:RANKS[k][1],lv:k+1,nx:nx?nx[0]-w:0,pct:nx?Math.round((w-RANKS[k][0])/(nx[0]-RANKS[k][0])*100):100}}
-function head(){return `<div class="top"><div class="av">${I('pick')}</div><div><b>${esc(ME.brand)}</b><small>Hi, ${esc(U)}</small><span class="rank">${I('star','f')} Lv.${rank().lv} ${rank().n}</span></div><div class="chip">${I('coin','f')}<span>${R(MS.balance)}</span></div></div>`}
+function head(){return `<div class="top"><div class="av">${I('pick')}</div><div><b>${esc(ME.brand)}</b><small>Hi, ${esc(U)}</small><span class="rank">${I('star','f')} Lv.${rank().lv} ${rank().n}</span></div><div class="chip">${I('coin','f')}<span id="balv">${R(MS.balance)}</span></div></div>`}
 function nav(){const t=[['play','pick','Play'],['wd','wallet','Withdraw'],['inv','user','Invite'],['his','clock','History'],['me','me','Profile']];if(ME.admin)t.push(['adm','set','Admin']);return t.map(x=>`<button class="${tab===x[0]?'on':''}" onclick="go('${x[0]}')">${I(x[1])}${x[2]}</button>`).join('')}
 
 // ---------- channel gate ----------
@@ -157,10 +190,10 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&GATE)veri
 
 // ---------- play: real mines ----------
 function board(){
-  const p=MS.picked||{},rv=MS.reveal||[],over=!!MS.over,mx=MS.hi*(MS.mult[MS.mult.length-1]||1);let h='';
+  const p=MS.picked||{},rv=MS.reveal||[],over=!!MS.over,mx=MS.hi*(MS.mult[MS.mult.length-1]||1);let h='',k=0;
   for(let i=0;i<25;i++){
-    if(p[i]!==undefined){const r=Math.min(1,p[i]/mx);h+=`<button class="tile on ${i===NEW?'nw':''}" style="--h:${Math.round(52-r*28)}">${I('gem','f')}${R(p[i])}</button>`}
-    else if(rv.includes(i))h+=`<button class="tile mine ${MS.hit===i?'hit':''}">${I('bomb')}</button>`;
+    if(p[i]!==undefined){const r=Math.min(1,p[i]/mx);h+=`<button class="tile on ${i===NEW?'nw':''}" style="--h:${Math.round(52-r*28)}"><svg class="ico"><use href="#c-nug"/></svg><b>${R(p[i])}</b></button>`}
+    else if(rv.includes(i)){const hit=MS.hit===i,d=hit?0:260+(k++)*90;h+=`<button class="tile mine ${hit?'hit':''}" style="--d:${d}ms">${hit?'<svg class="ico bm"><use href="#c-boom"/></svg>':''}<svg class="ico ${hit?'bb':''}"><use href="#c-bomb"/></svg></button>`}
     else h+=`<button class="tile" id="t${i}" ${over?'disabled':''} onclick="pick(${i})"><i class="q"></i></button>`}
   return h}
 function promo(){const l=ME.channel||((ME.social||[])[0]||{}).u;return l?`<div class="card promo"><div class="bub">${I('send')}</div><div class="n"><b>Join our channel</b><small>Daily gift codes, payout proofs &amp; updates</small></div><button class="btn y sm pl" onclick="openL('${esc(l)}')">Join</button></div>`:''}
@@ -169,12 +202,12 @@ function play(){
   let pips='';for(let k=0;k<pk;k++)pips+=`<i class="pip ${k<n?'on':''}"></i>`;
   const lad=mu.map((m,k)=>`<span class="${k<n?'d':k===n&&!MS.over?'x':''}">x${m}</span>`).join('');
   let act='';const sc=Math.round((25-MS.mines-n)/Math.max(1,25-n)*100);
-  if(MS.over==='bust')act=`<div class="ban l">${I('bomb','big')}<b>Boom! You hit a mine</b><span class="muted">You lost ${R(MS.pot)}</span></div>`;
+  if(MS.over==='bust')act=`<div class="ban l"><svg class="ico" style="width:62px;height:62px;margin:0 auto 4px"><use href="#c-bomb"/></svg><b>Boom! You hit a mine</b><span class="muted">You lost ${R(MS.pot)}</span></div>`;
   else if(MS.over==='cash')act=`<div class="ban w">${I('coin','big')}<b>Cashed out ${R(MS.pay)}</b><span class="muted">${n>=pk?`All ${pk} chances used`:'Nice and safe'}</span></div>`;
   if(MS.over)act+=MS.left>0?`<button class="btn cash" onclick="again()">${I('gem')} Play again · ${MS.left} left</button>`:`<button class="btn y cash" onclick="go('inv')">${I('gift')} Invite friends for more plays</button>`;
   else if(MS.active&&MS.pot>0)act=`<button class="btn y cash" id="cashb" onclick="cash()">${I('coin','f')} Cash out ${R(MS.pot)}</button>`;
   else act=`<div class="muted" style="text-align:center;margin-top:12px">${MS.left>0?'Tap any tile to start. Avoid the '+MS.mines+' hidden mines!':'No plays left. Invite friends to unlock more.'}</div>`;
-  return `${head()}${promo()}<div class="row"><div class="st"><small>${I('bomb')}Mines</small><b>${MS.mines}</b></div><div class="st"><small>${I('shield')}Chances</small><div class="pips">${pips}</div></div><div class="st hl"><small>${I('coin')}Pot</small><b>${R(MS.pot)}</b></div></div>
+  return `${head()}${promo()}<div class="row"><div class="st"><small>${I('bomb')}Mines</small><b>${MS.mines}</b></div><div class="st"><small>${I('shield')}Chances</small><div class="pips">${pips}</div></div><div class="st hl"><small>${I('coin')}Pot</small><b id="potv">${R(MS.pot)}</b></div></div>
   <div class="card"><div class="sw"><div><b>Vault</b><span class="tag">${R(MS.lo)}–${R(MS.hi)} × multiplier</span></div><span class="tag o">${MS.left} play${MS.left==1?'':'s'}</span></div><div class="lad" style="margin-top:10px">${lad}</div>${MS.over?'':`<div class="safe"><span>Next tile is safe</span><b>${sc}%</b></div><div class="sbar"><i style="width:${sc}%"></i></div>`}
   <div class="grid" id="grid">${board()}</div>${act}</div>
   <div class="muted" style="padding:2px 6px">Open up to ${pk} safe tiles. Every safe tile adds to your pot with a bigger multiplier. Cash out any time. Hit a mine and the pot is lost.</div>`;
@@ -185,15 +218,15 @@ async function pick(i){
   busy=true;hap();const el=$('#t'+i);if(el)el.classList.add('ld');
   const b=el&&el.getBoundingClientRect();const r=await api('mines_pick',{i});busy=false;
   if(r.gate)return gate(r.gate);if(!r.ok){if(el)el.classList.remove('ld');return toast(r.error,1)}
-  MS=fixMS(r);NEW=i;save();render(true);
+  const op=MS.pot||0;MS=fixMS(r);NEW=i;save();render(true);if(!r.boom)tick($('#potv'),op,MS.pot);
   const x=b?b.left+b.width/2:200,y=b?b.top+b.height/2:300;
-  if(r.boom){hap('heavy');document.body.classList.add('shk');setTimeout(()=>document.body.classList.remove('shk'),400);const f=document.createElement('div');f.className='flash';document.body.appendChild(f);setTimeout(()=>f.remove(),500)}
-  else{hap('medium');floatTxt(x,y,'+'+R(r.gem));burst(x,y,MS.over?36:12);if(MS.over==='cash')toast('Max chances! Cashed out '+R(MS.pay))}
+  if(r.boom){hap('heavy');document.body.classList.add('shk');setTimeout(()=>document.body.classList.remove('shk'),400);const f=document.createElement('div');f.className='flash';document.body.appendChild(f);setTimeout(()=>f.remove(),500);shock(x,y);burst(x,y,34,FIRE)}
+  else{hap('medium');floatTxt(x,y,'+'+R(r.gem));burst(x,y,MS.over?36:12);if(MS.over==='cash')coinRain();if(MS.over==='cash')toast('Max chances! Cashed out '+R(MS.pay))}
 }
 async function cash(){
   if(busy)return;busy=true;const b=$('#cashb');if(b)b.disabled=true;const r=await api('mines_cash');busy=false;
   if(!r.ok){if(b)b.disabled=false;return toast(r.error,1)}
-  MS=fixMS(r);save();render(true);hap('medium');burst(innerWidth/2,innerHeight/2,44);toast('Cashed out '+R(MS.pay))
+  const ob=MS.balance||0;MS=fixMS(r);save();render(true);tick($('#balv'),ob,MS.balance);coinRain();hap('medium');toast('Cashed out '+R(MS.pay))
 }
 
 // ---------- withdraw ----------
@@ -262,31 +295,41 @@ function upiCard(u){
   ${rc.length?`<h3 style="margin-top:12px">Recently handled</h3>`+rc.map(r=>`<div class="li"><div class="n"><b>${R(r.a)} · ${esc(r.upi)}</b><small>${esc(r.t||r.d)}</small></div><span class="pill ${r.st}">${r.st}</span></div>`).join(''):''}</div>`}
 function payUpi(u,a){window.open('upi://pay?pa='+encodeURIComponent(u)+'&pn=Payout&am='+a+'&cu=INR','_self')}
 async function upiAct(a,id){if(a==='adm_upi_reject'&&!confirm('Reject and refund this request?'))return;const r=await api(a,{id});if(!r.ok)return toast(r.error,1);toast(r.st==='paid'?'Marked Paid':'Rejected and refunded');loadAdm()}
+let AT='pay';const LAD=[1,1.5,2,2.5,3,3.5,4,4.5,5,5.5];
+function atab(x){AT=x;render(true)}
+function stp(k,d,mn,mx){const e=$('#'+k);e.value=Math.max(mn,Math.min(mx,(+e.value||0)+d));prev()}
+function prev(){const e=$('#prev');if(!e)return;const m=Math.max(1,Math.min(20,+$('#MinesCount').value||5)),n=Math.max(1,Math.min(10,+$('#MinesPicks').value||3,25-m)),lo=+$('#MinesMin').value||0,hi=+$('#MinesMax').value||0,avg=(lo+hi)/2;let p=1,sum=0;for(let k=0;k<n;k++){p*=(25-m-k)/(25-k);sum+=LAD[k]}
+  e.innerHTML=`First tile safe: <b>${Math.round((25-m)/25*100)}%</b> · All ${n} safe: <b>${(p*100).toFixed(1)}%</b><br>Biggest possible win: <b>${R(hi*sum)}</b><br>Average payout if a player plays all ${n} tiles: <b>${R(p*avg*sum)}</b> per round`}
 function adm(){
   if(!ADM)return `${head()}<div class="card mid muted">Loading admin…</div>`;
-  const {s,g}=ADM,c=Object.assign({channels:[]},ADM.c);
-  if(!s.ok||!g.ok||!c.ok)return `${head()}<div class="card mid">${I('warn','big')}<p>${esc(s.error||g.error||c.error||'Admin data failed')}</p></div>`;
-  const f=(k,l,v,t='number')=>`<label class="muted">${l}</label><input id="${k}" type="${t}" value="${esc(v)}">`,w=s.wd||{},cf=g.cfg||{};
-  return `${head()}<div class="row"><div class="st"><small>Users</small><b>${s.users||0}</b></div><div class="st"><small>Verified</small><b>${s.verified||0}</b></div><div class="st hl"><small>Paid out</small><b>${R(s.withdrawn)}</b></div></div>
-  ${upiCard(ADM.u)}<div class="card"><div class="sw"><div><b>Force join on bot /start</b><div class="muted">OFF = users go straight to the app. The app still shows its own channel page.</div></div><input type="checkbox" class="tg" ${g.startGate?'checked':''} onchange="sgSet(this.checked)"></div></div>
-  <div class="card"><h3>${I('send')}Channel force (${c.channels.length})</h3>${c.channels.map(x=>`<div class="li"><div class="n"><b>${esc(x.title)}</b><small>${esc(x.name)} · page ${x.page} · joined ${x.jc}</small></div><button class="btn s sm" onclick="ch('adm_ch_opt','${x.id}')">${x.opt?'Optional':'Required'}</button><button class="btn r sm" onclick="ch('adm_ch_del','${x.id}')">${I('x')}</button></div>`).join('')||'<div class="muted">No channels yet</div>'}
-  <h3 style="margin-top:14px">Add channel</h3><input id="cr" placeholder="@username or -100… chat id"><input id="cp" type="number" value="1" placeholder="Page">
-  <label class="muted"><input type="checkbox" id="co" style="width:auto"> Optional</label> &nbsp; <label class="muted"><input type="checkbox" id="cq" style="width:auto"> Join-request link</label>
-  <div class="muted" style="margin:6px 0">Bot must be admin in the channel.</div><button class="btn" onclick="chAdd()">Add channel</button></div>
-  <div class="card"><h3>${I('bomb')}Mines game</h3>${f('MinesCount','Mines on the board (1-20)',cf.MinesCount??5)}${f('MinesPicks','Chances per round (1-10)',cf.MinesPicks??3)}${f('MinesMin','Safe tile minimum ₹',cf.MinesMin??10)}${f('MinesMax','Safe tile maximum ₹',cf.MinesMax??50)}${f('MinesFree','Free plays per user',cf.MinesFree??1)}${f('MinesPerInvite','Plays per invited friend',cf.MinesPerInvite??1)}${f('MinesMaxBonus','Max bonus plays',cf.MinesMaxBonus??5)}<button class="btn" onclick="mset()" style="margin-top:6px">Save game settings</button></div>
-  <div class="card"><h3>${I('wallet')}Wallet &amp; rewards</h3>${f('wmin','Minimum withdraw ₹',w.wmin??5)}${f('wmax','Maximum withdraw ₹',w.wmax??10)}${f('sb','Sign-up bonus ₹ (0 = off)',s.bonus||0)}${f('pr','Reward per invite (5 or 2-5)',s.perRef||0,'text')}<button class="btn" onclick="wset()" style="margin-top:6px">Save wallet settings</button></div>
-  <div class="card"><h3>${I('shield')}Ban / unban user</h3><input id="bid" type="number" placeholder="Telegram user id"><div class="row"><button class="btn r" onclick="ban('adm_ban')">Ban</button><button class="btn s" onclick="ban('adm_unban')">Unban</button></div></div>`;
+  const {s,g}=ADM,c=Object.assign({channels:[]},ADM.c),u=ADM.u||{pending:[],recent:[]},cf=g.cfg||{},w=s.wd||{},pc=(u.pending||[]).length;
+  if(!s.ok||!g.ok)return `${head()}<div class="card mid">${I('warn','big')}<p>${esc(s.error||g.error||'Admin data failed')}</p></div>`;
+  const sp=(k,l,v,mn,mx)=>`<div class="stp"><span>${l}</span><div><button onclick="stp('${k}',-1,${mn},${mx})">−</button><input id="${k}" type="number" value="${v}" oninput="prev()"><button onclick="stp('${k}',1,${mn},${mx})">+</button></div></div>`;
+  const f=(k,l,v,t='number')=>`<label class="muted">${l}</label><input id="${k}" type="${t}" value="${esc(v)}">`;
+  const T=[['pay','wallet','Payouts',pc],['ch','send','Channels',0],['gm','bomb','Game',0],['wl','coin','Wallet',0]];
+  let b='';
+  if(AT==='pay')b=upiCard(u);
+  else if(AT==='ch')b=`<div class="card"><div class="sw"><div><b>Force join on bot /start</b><div class="muted">OFF = users open the app directly. The app always shows its own channel page.</div></div><input type="checkbox" class="tg" ${g.startGate?'checked':''} onchange="sgSet(this.checked)"></div></div>
+  <div class="card"><h3>${I('send')}Channels (${c.channels.length})</h3>${c.channels.map(x=>`<div class="li"><div class="n"><b>${esc(x.title)}</b><small>${esc(x.name)} · joined ${x.jc}</small></div><button class="btn s sm" onclick="ch('adm_ch_opt','${x.id}')">${x.opt?'Optional':'Required'}</button><button class="btn r sm" onclick="ch('adm_ch_del','${x.id}')">${I('x')}</button></div>`).join('')||'<div class="muted">No channels yet</div>'}
+  <h3 style="margin-top:14px">Add channel</h3><input id="cr" placeholder="@username or -100… chat id"><input id="cp" type="number" value="1" placeholder="Page"><label class="muted"><input type="checkbox" id="co" style="width:auto"> Optional</label> &nbsp; <label class="muted"><input type="checkbox" id="cq" style="width:auto"> Join-request link</label>
+  <div class="muted" style="margin:6px 0">The bot must be admin in the channel.</div><button class="btn" onclick="chAdd()">Add channel</button></div>`;
+  else if(AT==='gm')b=`<div class="card"><h3>${I('bomb')}Mines game</h3>${sp('MinesCount','Mines on the board',cf.MinesCount??5,1,20)}${sp('MinesPicks','Chances per round',cf.MinesPicks??3,1,10)}${sp('MinesFree','Free plays per user',cf.MinesFree??1,0,100)}${sp('MinesPerInvite','Plays per invited friend',cf.MinesPerInvite??1,0,100)}${sp('MinesMaxBonus','Max bonus plays',cf.MinesMaxBonus??5,0,1000)}
+  <div class="row" style="margin-top:8px"><div>${f('MinesMin','Safe tile min ₹',cf.MinesMin??10)}</div><div>${f('MinesMax','Safe tile max ₹',cf.MinesMax??50)}</div></div>
+  <div class="prev" id="prev"></div><button class="btn" onclick="mset()">Save game settings</button></div>`;
+  else b=`<div class="card"><h3>${I('wallet')}Wallet</h3><div class="row"><div>${f('wmin','Min withdraw ₹',w.wmin??5)}</div><div>${f('wmax','Max withdraw ₹',w.wmax??10)}</div></div>${f('pr','Reward per invite ₹ (5 or 2-5)',s.perRef||0,'text')}<button class="btn" onclick="wset()" style="margin-top:8px">Save wallet settings</button></div>`;
+  return `${head()}<div class="row"><div class="st"><small>Users</small><b>${s.users||0}</b></div><div class="st"><small>Verified</small><b>${s.verified||0}</b></div><div class="st ${pc?'hl':''}"><small>Pending</small><b>${pc}</b></div><div class="st"><small>Paid out</small><b>${R(s.withdrawn)}</b></div></div>
+  <div class="sub">${T.map(x=>`<button class="${AT===x[0]?'on':''}" onclick="atab('${x[0]}')">${I(x[1])}${x[2]}${x[3]?`<i>${x[3]}</i>`:''}</button>`).join('')}</div>${b}`;
 }
 async function loadAdm(){const [s,g,c,u]=await Promise.all([api('adm_stats'),api('adm_mines_get'),api('adm_ch_list'),api('adm_upi_list')]);ADM={s,g,c,u};if(tab==='adm')render(true)}
 async function sgSet(on){const r=await api('adm_start_gate',{on});toast(r.ok?('/start force join '+(r.on?'ON':'OFF')):r.error,!r.ok)}
 async function ch(a,id){const r=await api(a,{id});if(!r.ok)return toast(r.error,1);loadAdm()}
 async function chAdd(){const r=await api('adm_ch_add',{ref:$('#cr').value,page:$('#cp').value,opt:$('#co').checked,req:$('#cq').checked});if(!r.ok)return toast(r.error,1);toast('Added '+r.title);loadAdm()}
 async function mset(){const x={};['MinesCount','MinesPicks','MinesMin','MinesMax','MinesFree','MinesPerInvite','MinesMaxBonus'].forEach(k=>x[k]=$('#'+k).value);const r=await api('adm_mines_set',x);toast(r.ok?'Saved':r.error,!r.ok);if(r.ok)sync()}
-async function wset(){let r=await api('adm_wd_set',{wmin:$('#wmin').value,wmax:$('#wmax').value});if(!r.ok)return toast(r.error,1);r=await api('adm_set',{f:'StartBonus',v:$('#sb').value});if(!r.ok)return toast(r.error,1);r=await api('adm_set',{f:'PerRefer',v:$('#pr').value});toast(r.ok?'Saved':r.error,!r.ok)}
+async function wset(){let r=await api('adm_wd_set',{wmin:$('#wmin').value,wmax:$('#wmax').value});if(!r.ok)return toast(r.error,1);r=await api('adm_set',{f:'PerRefer',v:$('#pr').value});toast(r.ok?'Saved':r.error,!r.ok);if(r.ok)loadAdm()}
 async function ban(a){const r=await api(a,{id:$('#bid').value});toast(r.ok?'Done':r.error,!r.ok)}
 
 // ---------- render / sync ----------
-function render(keep){const n=$('#nav');if(GATE){return gate(GATE)}n.style.display='';n.innerHTML=nav();shell({play,wd,inv,his,me:prof,adm}[tab](),keep)}
+function render(keep){const n=$('#nav');if(GATE){return gate(GATE)}n.style.display='';n.innerHTML=nav();shell({play,wd,inv,his,me:prof,adm}[tab](),keep);if(tab==='adm')setTimeout(prev,0)}
 function go(t){hap();tab=t;NEW=-1;render();if(t==='adm')loadAdm();if(t==='wd'){api('wd_info').then(i=>{if(i.ok){WD=i;save();if(tab==='wd')render(true)}});api('upi_hist').then(i=>{if(i.ok){UH={list:i.list||[],upi:i.upi||UH.upi};save();if(tab==='wd')render(true)}})}}
 async function sync(manual){
   const [m,s]=await Promise.all([api('me'),api('mines_state')]);
