@@ -113,6 +113,18 @@ pre{white-space:pre-wrap;word-break:break-all;font-size:11px;color:var(--m);text
 .stp{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-top:1px solid var(--bd)}.stp:first-of-type{border-top:0}.stp div{display:flex;align-items:center;gap:6px}
 .stp button{width:36px;height:36px;border-radius:11px;border:1px solid var(--bd);background:#ffffff12;color:var(--t);font-size:19px;font-weight:800}.stp input{width:58px;text-align:center;margin:0;padding:8px 4px}
 .prev{background:#0008;border:1px dashed #ffb02066;border-radius:14px;padding:11px;margin:10px 0;font-size:12.5px;line-height:1.7}.prev b{color:var(--a)}
+.av{overflow:hidden}.av .avw{border-radius:14px}
+.avw{border-radius:50%;overflow:hidden;background:linear-gradient(135deg,#ffd166,#e8890c);display:grid;place-items:center;flex:none}.avw img{width:100%;height:100%;object-fit:cover}.avf{display:grid;place-items:center;font-weight:900;color:#2a1600;width:100%;height:100%}
+.pro{text-align:center;padding:20px 14px;background:linear-gradient(160deg,#4a3410,#2a1d0a 60%,#3a1a0e);border-color:#ffb02044}
+.pro h2{margin:12px 0 4px;font-size:21px}.pav{display:inline-block;position:relative;border-radius:50%;padding:4px;background:linear-gradient(135deg,#ffd166,#e5391c);box-shadow:0 0 30px #ffb02066;animation:glw 2.6s ease-in-out infinite}.pav .avw{border:3px solid #1c1813}
+@keyframes glw{50%{box-shadow:0 0 44px #ffb020aa}}
+.lvb{position:absolute;right:-6px;bottom:2px;background:linear-gradient(180deg,#ff8a3d,#e5391c);color:#fff;font-size:11px;font-weight:900;border-radius:12px;padding:3px 9px;border:2px solid #1c1813}
+.rk{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:#ffb02022;color:var(--a);border-radius:20px;padding:5px 14px;font-weight:800}
+.cp{display:inline-grid;vertical-align:middle;margin-left:4px;color:var(--a)}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.g3 .st b{font-size:15px}
+.bdg{margin:10px 0 0}.bg{border-radius:14px;padding:10px 4px;text-align:center;background:linear-gradient(180deg,#2e2418,#1d1710);border:1px solid #ffb02044}
+.bg .bi{width:38px;height:38px;border-radius:50%;margin:0 auto 5px;display:grid;place-items:center;background:linear-gradient(135deg,#ffd166,#e8890c);color:#2a1600}.bg b{display:block;font-size:11.5px}.bg small{color:var(--m);font-size:10.5px}
+.bg.lk{border-color:var(--bd);background:#ffffff08}.bg.lk .bi{background:#ffffff14;color:var(--m)}.bg.lk b{color:var(--m)}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
 <symbol id="i-gem" viewBox="0 0 24 24"><path d="M4 14l2.5-5.5L12 5l6 2.5 2.5 5.5-3 5.5L11 20 5.5 17.5z"/><path d="M9 10l3.2 2.3L16 10M12.2 12.3 11 17"/></symbol>
@@ -152,6 +164,9 @@ const I=(n,c='')=>`<svg class="ic ${c}"><use href="#i-${n}"/></svg>`;
 const hap=t=>{try{Telegram.WebApp.HapticFeedback.impactOccurred(t||'light')}catch(e){}};
 const BU=Q.get('bu')||'',LINK='https://t.me/'+BU+'?start='+U,CK='km5_'+U;
 const clean=o=>{const r={};for(const k in o)if(o[k]!==undefined&&o[k]!==null)r[k]=o[k];return r};
+const TU=(tg&&tg.initDataUnsafe&&tg.initDataUnsafe.user)||{};
+const NAME=[TU.first_name,TU.last_name].filter(Boolean).join(' ')||('Miner '+U);
+function avatar(sz){const ini=esc((TU.first_name||'M')[0]).toUpperCase();const img=TU.photo_url?`<img src="${esc(TU.photo_url)}" referrerpolicy="no-referrer" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">`:'';return `<div class="avw" style="width:${sz}px;height:${sz}px">${img}<span class="avf" style="${TU.photo_url?'display:none;':''}font-size:${Math.round(sz*.42)}px">${ini}</span></div>`}
 let ME={},MS={},WD={},UH={list:[],upi:''},ADM=null,GATE=null,tab='play',busy=false,NEW=-1,RAW='';
 const fixME=r=>Object.assign({brand:Q.get('bn')||BU||'Kick Mine',bot:BU,balance:+Q.get('b')||0,invites:+Q.get('i')||0,earned:+Q.get('e')||0,since:Q.get('s')||'',link:LINK,channel:Q.get('ch')||'',recent:[],activity:[],social:[],withdrawn:0,admin:Q.get('ad')==='1'},clean(r));
 const fixMS=r=>Object.assign({ok:true,lo:10,hi:50,picks:3,mines:5,mult:[1,1.5,2],left:1,active:false,picked:{},pot:0,over:'',pay:0,hit:-1,reveal:[],refs:0,unl:0,max:5,per:1,more:true,rounds:0,wins:0,won:0,hist:[],friends:[],balance:ME.balance||0,link:ME.link||LINK},clean(r));
@@ -171,7 +186,7 @@ function tick(el,a,b){if(!el||a===b)return;const t0=performance.now();(function 
 function floatTxt(x,y,t){const s=document.createElement('div');s.className='fl';s.style.cssText=`left:${x-22}px;top:${y-10}px`;s.textContent=t;document.body.appendChild(s);setTimeout(()=>s.remove(),1000)}
 const RANKS=[[0,'Rookie Miner'],[3,'Miner'],[10,'Prospector'],[25,'Gold Digger'],[50,'Mine Boss']];
 function rank(){const w=MS.wins||0;let k=0;for(let i=0;i<RANKS.length;i++)if(w>=RANKS[i][0])k=i;const nx=RANKS[k+1];return{n:RANKS[k][1],lv:k+1,nx:nx?nx[0]-w:0,pct:nx?Math.round((w-RANKS[k][0])/(nx[0]-RANKS[k][0])*100):100}}
-function head(){return `<div class="top"><div class="av">${I('pick')}</div><div><b>${esc(ME.brand)}</b><small>Hi, ${esc(U)}</small><span class="rank">${I('star','f')} Lv.${rank().lv} ${rank().n}</span></div><div class="chip">${I('coin','f')}<span id="balv">${R(MS.balance)}</span></div></div>`}
+function head(){return `<div class="top"><div class="av">${TU.photo_url?avatar(42):I('pick')}</div><div><b>${esc(ME.brand)}</b><small>Hi, ${esc(TU.first_name||U)}</small><span class="rank">${I('star','f')} Lv.${rank().lv} ${rank().n}</span></div><div class="chip">${I('coin','f')}<span id="balv">${R(MS.balance)}</span></div></div>`}
 function nav(){const t=[['play','pick','Play'],['wd','wallet','Withdraw'],['inv','user','Invite'],['his','clock','History'],['me','me','Profile']];if(ME.admin)t.push(['adm','set','Admin']);return t.map(x=>`<button class="${tab===x[0]?'on':''}" onclick="go('${x[0]}')">${I(x[1])}${x[2]}</button>`).join('')}
 
 // ---------- channel gate ----------
@@ -261,9 +276,9 @@ function inv(){
   <div class="card"><h3>How it works</h3>${step('send','Share your link','Send it on Telegram, WhatsApp or anywhere.')}${step('user','Friend joins &amp; verifies','They verify once and join the required channels.')}${step('gem','Extra Mines play unlocks',`Every verified friend unlocks +${MS.per} extra round. Up to ${MS.max} bonus plays.`)}</div>
   <div class="card"><div class="sw"><h3>${I('user')}Your friends</h3><button class="btn s sm" onclick="sync(1)">Refresh</button></div>${fr.map(f=>`<div class="li"><div class="bub">${I('me')}</div><div class="n"><b>${esc(f.n)}</b><small>${esc(f.d)}</small></div><span class="tag">Verified</span></div>`).join('')||`<div class="mid muted" style="padding:14px">No friends yet. Share your link to unlock extra plays.</div>`}</div>`;
 }
-function copyTxt(t){let ok=false;try{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0;top:0;left:0';document.body.appendChild(a);a.focus();a.select();ok=document.execCommand('copy');a.remove()}catch(e){}
-  if(!ok&&navigator.clipboard){navigator.clipboard.writeText(t).then(()=>toast('Link copied')).catch(()=>toast('Press and hold the link to copy',1));return}
-  toast(ok?'Link copied':'Press and hold the link to copy',!ok);hap()}
+function copyTxt(t,m){let ok=false;try{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0;top:0;left:0';document.body.appendChild(a);a.focus();a.select();ok=document.execCommand('copy');a.remove()}catch(e){}
+  if(!ok&&navigator.clipboard){navigator.clipboard.writeText(t).then(()=>toast(m||'Link copied')).catch(()=>toast('Press and hold the link to copy',1));return}
+  toast(ok?(m||'Link copied'):'Press and hold the link to copy',!ok);hap()}
 function linkCard(){const l=MS.link||LINK;return `<div class="card"><h3>${I('send')}Your invite link</h3><div class="muted">Tap the link to copy it</div><div class="linkbox" onclick="copyTxt('${esc(l)}')"><span>${esc(l)}</span>${I('copy')}</div><div class="row"><button class="btn" onclick="copyTxt('${esc(l)}')">${I('copy')} Copy link</button><button class="btn y" onclick="share()">${I('send')} Share</button></div></div>`}
 function share(){const l=MS.link||LINK;openL('https://t.me/share/url?url='+encodeURIComponent(l)+'&text='+encodeURIComponent('Play Kick Mine and win real rewards!'))}
 
@@ -275,15 +290,21 @@ function his(){
 }
 
 // ---------- profile ----------
+function badges(){
+  const paid=(UH.list||[]).some(x=>x.st==='paid')||WD.withdrawn>0,w=MS.wins||0,r=MS.rounds||0,f=MS.refs||0,won=MS.won||0;
+  return [['First win','coin',w>=1,Math.min(1,w)+'/1'],['10 rounds','bomb',r>=10,Math.min(10,r)+'/10'],['Recruiter','user',f>=1,Math.min(1,f)+'/1'],['Team leader','star',f>=5,Math.min(5,f)+'/5'],['Won ₹100','gem',won>=100,Math.min(100,Math.round(won))+'/100'],['Paid miner','wallet',paid,paid?'Done':'0/1']]}
 function prof(){
-  const soc=(ME.social||[]).map(s=>`<button class="btn s sm" style="margin:3px 4px 0 0" onclick="openL('${esc(s.u)}')">${esc(s.n)} ${I('ext')}</button>`).join('');
-  return `${head()}<div class="card"><h3>${I('me')}My profile</h3>
-  <div class="li"><div class="n"><small>Telegram ID</small><b>${esc(U)}</b></div></div>
-  <div class="li"><div class="n"><small>Member since</small><b>${esc(ME.since||'-')}</b></div></div>
-  <div class="li"><div class="n"><small>Miner rank</small><b>Lv.${rank().lv} ${rank().n}</b><div class="sbar"><i style="width:${rank().pct}%"></i></div>${rank().nx?`<small>${rank().nx} more win${rank().nx>1?'s':''} to level up</small>`:'<small>Max rank reached</small>'}</div></div>
-  <div class="li"><div class="n"><small>Friends invited</small><b>${MS.refs||ME.invites}</b></div></div>
-  <div class="li"><div class="n"><small>Total earned</small><b>${R(ME.earned)}</b></div></div>
-  </div>${linkCard()}
+  const rk=rank(),r=MS.rounds||0,w=MS.wins||0,wr=r?Math.round(w/r*100):0,best=Math.max(0,...(MS.hist||[]).map(h=>+h.a||0)),bd=badges(),got=bd.filter(x=>x[2]).length;
+  const soc=(ME.social||[]).map(x=>`<button class="btn s sm" style="margin:3px 4px 0 0" onclick="openL('${esc(x.u)}')">${esc(x.n)} ${I('ext')}</button>`).join('');
+  return `<div class="card pro"><div class="pav">${avatar(92)}<span class="lvb">Lv.${rk.lv}</span></div>
+  <h2>${esc(NAME)}</h2><div class="muted">${TU.username?'@'+esc(TU.username)+' · ':''}ID <span style="user-select:all">${esc(U)}</span> <a class="cp" onclick="copyTxt('${esc(U)}','ID copied')">${I('copy')}</a></div>
+  <div class="rk">${I('star','f')} ${rk.n}</div><div class="sbar" style="margin:8px 8px 0"><i style="width:${rk.pct}%"></i></div>
+  <div class="muted" style="margin-top:5px">${rk.nx?rk.nx+' more win'+(rk.nx>1?'s':'')+' to level up':'Max rank reached'}</div></div>
+  <div class="row"><div class="st hl"><small>${I('coin')}Balance</small><b>${R(MS.balance)}</b></div><div class="st"><small>${I('gem')}Total won</small><b>${R(MS.won)}</b></div></div>
+  <div class="g3"><div class="st"><small>Rounds</small><b>${r}</b></div><div class="st"><small>Win rate</small><b>${wr}%</b></div><div class="st"><small>Best win</small><b>${R(best)}</b></div></div>
+  <div class="g3"><div class="st"><small>Friends</small><b>${MS.refs||0}</b></div><div class="st"><small>Plays left</small><b>${MS.left||0}</b></div><div class="st"><small>Member since</small><b style="font-size:13px">${esc(ME.since||'Today')}</b></div></div>
+  <div class="card"><div class="sw"><h3>${I('star','f')}Achievements</h3><span class="tag">${got}/${bd.length}</span></div><div class="g3 bdg">${bd.map(x=>`<div class="bg ${x[2]?'':'lk'}"><div class="bi">${I(x[1],x[2]?'f':'')}</div><b>${x[0]}</b><small>${x[3]}</small></div>`).join('')}</div></div>
+  ${linkCard()}
   ${ME.channel||soc?`<div class="card"><h3>${I('send')}Support &amp; community</h3>${ME.channel?`<button class="btn s sm" style="margin:3px 4px 0 0" onclick="openL('${esc(ME.channel)}')">Support ${I('ext')}</button>`:''}${soc}</div>`:''}`;
 }
 
@@ -295,7 +316,7 @@ function upiCard(u){
   ${rc.length?`<h3 style="margin-top:12px">Recently handled</h3>`+rc.map(r=>`<div class="li"><div class="n"><b>${R(r.a)} · ${esc(r.upi)}</b><small>${esc(r.t||r.d)}</small></div><span class="pill ${r.st}">${r.st}</span></div>`).join(''):''}</div>`}
 function payUpi(u,a){window.open('upi://pay?pa='+encodeURIComponent(u)+'&pn=Payout&am='+a+'&cu=INR','_self')}
 async function upiAct(a,id){if(a==='adm_upi_reject'&&!confirm('Reject and refund this request?'))return;const r=await api(a,{id});if(!r.ok)return toast(r.error,1);toast(r.st==='paid'?'Marked Paid':'Rejected and refunded');loadAdm()}
-let AT='pay';const LAD=[1,1.5,2,2.5,3,3.5,4,4.5,5,5.5];
+let AT='ch';const LAD=[1,1.5,2,2.5,3,3.5,4,4.5,5,5.5];
 function atab(x){AT=x;render(true)}
 function stp(k,d,mn,mx){const e=$('#'+k);e.value=Math.max(mn,Math.min(mx,(+e.value||0)+d));prev()}
 function prev(){const e=$('#prev');if(!e)return;const m=Math.max(1,Math.min(20,+$('#MinesCount').value||5)),n=Math.max(1,Math.min(10,+$('#MinesPicks').value||3,25-m)),lo=+$('#MinesMin').value||0,hi=+$('#MinesMax').value||0,avg=(lo+hi)/2;let p=1,sum=0;for(let k=0;k<n;k++){p*=(25-m-k)/(25-k);sum+=LAD[k]}
@@ -306,7 +327,7 @@ function adm(){
   if(!s.ok||!g.ok)return `${head()}<div class="card mid">${I('warn','big')}<p>${esc(s.error||g.error||'Admin data failed')}</p></div>`;
   const sp=(k,l,v,mn,mx)=>`<div class="stp"><span>${l}</span><div><button onclick="stp('${k}',-1,${mn},${mx})">−</button><input id="${k}" type="number" value="${v}" oninput="prev()"><button onclick="stp('${k}',1,${mn},${mx})">+</button></div></div>`;
   const f=(k,l,v,t='number')=>`<label class="muted">${l}</label><input id="${k}" type="${t}" value="${esc(v)}">`;
-  const T=[['pay','wallet','Payouts',pc],['ch','send','Channels',0],['gm','bomb','Game',0],['wl','coin','Wallet',0]];
+  const T=[['ch','send','Channels',0],['gm','bomb','Game',0],['wl','coin','Wallet',0],['pay','wallet','Payouts',pc]];
   let b='';
   if(AT==='pay')b=upiCard(u);
   else if(AT==='ch')b=`<div class="card"><div class="sw"><div><b>Force join on bot /start</b><div class="muted">OFF = users open the app directly. The app always shows its own channel page.</div></div><input type="checkbox" class="tg" ${g.startGate?'checked':''} onchange="sgSet(this.checked)"></div></div>
